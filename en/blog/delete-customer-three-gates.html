@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Why Deleting a Customer Takes Three Gates: Approval Workflows for Sensitive Actions</title>
+  <meta name="description" content="Irreversible actions deserve a gate before the fact: five kinds of sensitive operations, who approves, and what evidence stays. The three-gate approval design for deleting a customer." />
+  <link rel="canonical" href="https://www.silimind.net/en/blog/delete-customer-three-gates" />
+  <meta property="og:title" content="Why Deleting a Customer Takes Three Gates: Approval Workflows for Sensitive Actions" />
+  <meta property="og:description" content="Irreversible actions deserve a gate before the fact: five kinds of sensitive operations, who approve" />
+  <meta property="og:url" content="https://www.silimind.net/en/blog/delete-customer-three-gates" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "删一个客户，为什么要先过三道关",
+    "description": "五类敏感动作的审批闸门怎么设计：什么样的操作值得事前拦，拦住之后谁批，批完留什么痕迹。删除客户这类不可逆动作的三道关设计要点。",
+    "datePublished": "2026-12-03",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/blog/delete-customer-three-gates"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/delete-customer-three-gates" />
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/delete-customer-three-gates" />
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/delete-customer-three-gates" />
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/delete-customer-three-gates" />
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/delete-customer-three-gates" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>删一个客户，为什么要先过三道关</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>某个周一早上，运营在群里 @ 我：一个谈了两年的客户，联系人没了。翻操作记录，前一天下午有人做「长期未跟进」名单的批量清理，筛选条件写宽了，把这位刚推进到关键阶段的联系人也圈了进去，顺手删掉。</p>
+      <p>我倒没纠结要不要加，脑子里先响起来的是另一个声音：真装上审批，销售导出个报价名单都要排队等批，没人会来感谢我。他们会绕过我，去找老板把这道闸拆了。</p>
+      <p>先把话说在前面：上面这个早晨是拼出来的典型场景，细节做了合并，但每一个零件都眼熟。这道两难我卡了很久才想明白：真正难的不是要不要加闸门，是加在哪、加多宽。全加，等于把团队锁死；不加，下一次误删只是时间问题。后来我把这件事拆成三步想：拦什么，怎么拦，怎么别把人耗死。</p>
+      <h2>拦什么：一步就删掉且找不回来的，才值得拦</h2>
+      <p>判断标准一句话就够了：一步操作就造成不可逆结果、事后很难复原的，值得拦；能改回来、能撤销的，拦了就是添堵。拿这个标准过一遍常见的五类敏感动作。</p>
+      <p>内容发布。对外的文章、公告，发出去就是发出去了，帖子删得掉，已经看过的人收不回来，该拦。</p>
+      <p>合同创建。合同一创建，后面的盖章、回传、归档就跟着动，金额或主体写错了再改，比事前拦一次贵得多，得拦。</p>
+      <p>联系人删除。删的时候没感觉，找的时候才发现手机号、职位、聊天历史一起没了，恢复基本靠运气，该拦。</p>
+      <p>商机删除。改阶段、改金额都能改回来，删除不能。更有意思的是删之前那一下：它先问一句，还有东西挂着它吗。关联的跟进记录还在，就挡下来并说明原因，而不是抛一个冷冰冰的报错。</p>
+      <p>数据导出。五类里最特殊的一个：导出的瞬间没有任何异常，损害在之后才显形，文件出了门就收不回来。而且导出的人多半不是坏人，只是赶时间。拦不拦，取决于你的团队里谁拿得到客户名单，拿不准，先拦。</p>
+      <p>至于改备注、改电话、挪阶段，错了能改，加审批只会教会团队一件事：绕着流程走。</p>
+      <h2>怎么拦：三个细节，决定它是防呆还是添堵</h2>
+      <p>拦什么定了，闸门本身还有三个细节要抠。</p>
+      <p>第一个细节，默认是关的。五类敏感动作，装上之后默认全部不拦，系统行为和从前一样；开哪一类，管理者自己一项一项选。这个默认不是偷懒。一装就全卡、什么都要批的方案活不过两周，第一周销售就会去找老板把审批关掉，而关掉之后再想开，比第一次装难得多。所以开闸这件事值得慢慢来：一次只开一类，观察一周，再开下一类。</p>
+      <p>第二个细节，先拦，再找谁审，顺序不能反。判断顺序是：先看这类动作开没开审批，开了就先把操作拦住，再去找审批人是谁。听着像绕口令，其实要命。顺序反过来，先查人、查到人再拦，那么一个还没配审批人的场景会先查到「没人审」，然后直接放行。闸门装了，人照样从没上锁的那扇门走出去。这种事故不报错，你甚至不知道它发生过。</p>
+      <p>第三个细节，没人审的时候，宁可拒掉，也不放行。某类动作开了审批，审批人却还没配好，这时的操作会被直接拒绝，并明确告诉你原因是缺审批人，不是悄悄放过去。这个取舍初看惹人烦。我自己后来是想通的：烂在明处，总好过烂在暗处。配置没做完，系统用明确的方式催你补上，总好过三个月后才发现这道闸从来没起过作用。</p>
+      <p>三个细节落到具体动作上，大概是这样：</p>
+      <table><thead><tr><th>动作</th><th>破坏是否可逆</th><th>建议开闸吗</th><th>拦了之后最常见的堵点</th></tr></thead><tbody><tr><td>内容发布</td><td>难，看过就是看过</td><td>开</td><td>卡在发送时间窗口</td></tr><tr><td>合同创建</td><td>难，下游流程跟着动</td><td>开</td><td>折扣口径来回改，审批人疲于应付</td></tr><tr><td>联系人删除</td><td>难，资料和历史一起没</td><td>开</td><td>长期未跟进名单没人敢清</td></tr><tr><td>商机删除</td><td>难，关联记录被牵连</td><td>开</td><td>清理积压商机要排队</td></tr><tr><td>数据导出</td><td>不可逆，文件收不回</td><td>看团队，拿不准先开</td><td>赶报价时等批，客户在催</td></tr></tbody></table>
+      <h2>怎么别把人耗死：会签管「审的人」，凭证管「审的次数」</h2>
+      <p>前两步走完，剩两个问题：审的人不对，审的次数太多。</p>
+      <p>先说审的人。一个动作配多个审批人时，规则是会签：所有人都通过才放行，任何一个人驳回，这条就驳回。它不是投票，没有少数服从多数，五个人里四个点头也没用。有人嫌慢，但会签本就该用在刀刃上：合同这种动作，销售、法务、财务各看一眼都点头才算数，少任何一个人的确认，这道闸就漏风。联系人删除就不同，这种单点判断不必拉上五个人会签，一个懂业务的人拍板就够了。什么都拉满会签，不过是把排队换了个队列名。</p>
+      <p>还有一个容易被忽略的规则：提出申请的人如果自己就在审批人名单里，不要求他审自己。这条听着不用解释。可坑偏偏出在最不用解释的地方。最常见的误配置，是把数据导出的审批人设成销售总监本人，结果是总监自己导出不用任何人批，手下几个人天天排队等他。闸门对最有权限的人失效，对其他人加倍地慢。改法不复杂：审批人别设在动作的主要发起人身上，交给运营或者流程上游的人。</p>
+      <p>再说次数。审批通过之后，系统给的是一张有时效的放行凭证，默认两小时有效。同一件事在这个窗口里不用反复审：比如一批重复客户要合并，先审一次，紧跟着的执行不再撞第二次闸。两小时是默认值，不是写死的常数，你的团队该定多长，取决于一条执行链从头跑到尾要多久。我们第一次开这一类闸，凭证给的是默认两小时，结果一次跨周末的合同流程卡在周一早上重审了一遍。后来才想明白，这个数得按自己团队办事的节奏去调。</p>
+      <h2>装闸门前，先问自己五个问题</h2>
+      <p>一、这类动作的破坏，撤得回来吗？</p>
+      <p>二、谁来审？他休假的时候谁顶？这个问题答不出来，这一类先别开。</p>
+      <p>三、审批人会不会正好是动作的主要发起人？</p>
+      <p>四、一次完整操作要走几步，第二步会不会再撞一次同样的闸？</p>
+      <p>五、第一个星期被拦下的人，骂的是这道闸，还是当初没设闸时那场事故？</p>
+      <p>五个问题都答得上来再动手，闸门才立得住。说到底，审批不是给不信任加锁，是给「手滑」和「赶时间」留一个停下来的地方。</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>

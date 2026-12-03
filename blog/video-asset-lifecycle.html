@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>素材还没进剪辑台，先被存进了哪儿：一段实拍视频从上传到下线的安全底线</title>
+  <meta name="description" content="视频素材上传之后存在哪、谁能看、怎么删干净：扩展名校验、租户隔离、路径防越界、删除走事务，一段实拍视频的安全底线。" />
+  <link rel="canonical" href="https://www.silimind.net/blog/video-asset-lifecycle" />
+  <meta property="og:title" content="素材还没进剪辑台，先被存进了哪儿：一段实拍视频从上传到下线的安全底线" />
+  <meta property="og:description" content="视频素材上传之后存在哪、谁能看、怎么删干净：扩展名校验、租户隔离、路径防越界、删除走事务，一段实拍视频的安全底线。" />
+  <meta property="og:url" content="https://www.silimind.net/blog/video-asset-lifecycle" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "实拍视频从上传到下线的安全底线",
+    "description": "视频素材上传之后存在哪、谁能看、怎么删干净：扩展名校验、租户隔离、路径防越界、删除走事务，一段实拍视频的安全底线。",
+    "datePublished": "2026-12-03",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/blog/video-asset-lifecycle"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/video-asset-lifecycle" />
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/video-asset-lifecycle" />
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/video-asset-lifecycle" />
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/video-asset-lifecycle" />
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/video-asset-lifecycle" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>实拍视频从上传到下线的安全底线</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>给系统加视频上传这件事，我一开始就走错了第一步：把整个文件一次性读进内存。</p>
+      <p>那会儿想得很简单：拿到上传流，<code>read()</code> 一下，写盘。结果一个下午，三个同事同时传素材，服务直接卡住。内存一路往上涨，请求排起队，最后连别的接口都跟着变慢。那种「接口忽然变慢但说不清哪慢」的感觉，比任何一个明确的报错都难查。</p>
+      <p>（这段是我把几次类似故障合并还原出来的典型场景，不是某一次具体的线上事故。）</p>
+      <p>后来我把它拆成两个动作：流式读盘，边读边算 sha256。单文件上限 500MB，超过直接拒。同一段素材重复传，sha256 能让你认出它。</p>
+      <h2>传上来的东西，不能只信它的后缀</h2>
+      <p>扩展名是最容易骗人的东西。一个可执行文件改名成 .mp4 传上来，这在功能开放的第一天就会遇到，不用坏心，只是有人图省事。</p>
+      <p>所以校验顺序我固定成三步：先看扩展名在不在白名单里（mp4、mov、webm，就这三个），再拿媒体探测工具去读真实信息，包括时长、分辨率和有没有音轨，任何一步不过，就删掉临时文件并且报错。客户端自己声明的类型不作数，类型以探测结果为准。它说是 mp4，探测出来根本不是媒体文件，那它就不是。</p>
+      <p>「失败什么都不留下」是这条底线真正的意思。不只是接口回了一个错误码，是存储目录里连一个字节都不该有。</p>
+      <p>配套的还有一句：先写临时文件，全部校验通过之后再原子改名到最终位置。这是后面所有失败的兜底。</p>
+      <h2>一间一间分开放的库房</h2>
+      <p>素材存在哪，我的规则很简单：<code>&lt;存储根&gt;/&lt;租户&gt;/&lt;素材编号&gt;.&lt;扩展名&gt;</code>。</p>
+      <p>一个租户一个目录，不要混着放：数据库里只存相对于存储根的路径，服务器上的真实路径一个字符都不返回给前端。前端拿到的只有一个素材编号，要取文件就走带鉴权的下载入口。</p>
+      <p>这个安排还有另一个好处：以后存储层如果要换实现，换的只是「存储根」这一层，上面的路径规则和权限判断不用重写。前提是你从第一天就没把绝对路径写进业务逻辑。</p>
+      <p>顺带一个坑：文件别写在容器里。容器一重建素材全丢，「本地好好的，一部署就找不到文件」就是这么来的。视频这种大文件要挂在一个单独的持久化目录上，别和系统已有的数据目录混在一起。</p>
+      <h2>谁能把它拖出来：先过滤，再判断</h2>
+      <p>接下来是我最在意的一段：拿到一个素材编号，怎么判断能不能给它看。</p>
+      <p>两层过滤，顺序不能反。第一层是素材自带的租户归属，取的时候先按这个过滤掉。第二层是行级权限：管理员、租户管理员，或者这份草稿的作者本人。</p>
+      <p>任何一层不满足，返回的都是同一个答案：这个素材不存在。</p>
+      <p>不是「无权限」。「无权限」等于告诉对方：这个编号对应的东西确实存在，只是你不能看。对方只要多试几个编号，就能把你系统里有什么摸出来。「不存在」什么都不透露。</p>
+      <p>素材文件是唯一一种「数据库里那行删了，它还躺在硬盘上」的资产。多租户系统最容易漏的泄漏口就在这一层，不在业务逻辑，在权限判断的第一道。</p>
+      <table><thead><tr><th>底线</th><th>挡的是什么事故</th><th>做错了会看到什么现象</th></tr></thead><tbody><tr><td>流式落盘，不整段读进内存</td><td>大文件把服务拖垮</td><td>别的接口跟着变慢，说不清哪慢</td></tr><tr><td>后缀白名单加真实媒体探测</td><td>改个后缀混进来的不是视频</td><td>后面处理时炸在一个看不懂的地方</td></tr><tr><td>先临时文件，校验过了再原子改名</td><td>失败留下半截文件</td><td>存储目录里堆着垃圾，还得人工清</td></tr><tr><td>租户先过滤，再判断行级权限</td><td>跨租户拿到别人的素材</td><td>换一个编号就能打开别人的视频</td></tr><tr><td>回不存在，而不是回无权限</td><td>编号枚举摸清库里有什么</td><td>报错信息直接告诉你资源存在</td></tr><tr><td>下载支持 Range 并回 206</td><td>进度条拖不动</td><td>视频能播，但只能从头看</td></tr><tr><td>先查引用，再删行，提交后删文件</td><td>删到一半失败留下不一致</td><td>记录还在文件没了，比孤儿文件难收拾</td></tr></tbody></table>
+      <h2>拖不动进度条，是下载入口没做 Range</h2>
+      <p>有读者问过我：视频能播，但进度条往回拖一下就从头开始，是不是浏览器的问题。</p>
+      <p>跟浏览器没关系。用户往回拖的时候，浏览器发的是一个带 Range 头的请求，问服务器「我只要第 0 到 99 个字节」。你的下载入口不支持这种请求，服务器就把整个文件给一遍，浏览器只能自己裁。用户看到的现象就是「能播，但只能从头看」。</p>
+      <p>所以下载这一段，Range 不是可选项。带 <code>Range: bytes=0-99</code> 的请求，应该回 206，body 恰好 100 字节，并且带上 Content-Range 和 Accept-Ranges，让客户端知道整个文件有多大。</p>
+      <p>我自己的验收方式很土：发一个只取前 100 字节的请求，看状态码是不是 206、字节数是不是刚好 100。差一个字节都不行，因为那说明你没真的按区间给。</p>
+      <h2>删除要做三件事，顺序不能反</h2>
+      <p>删除是最容易被写成「一行 delete」的地方，也是最容易留坑的地方。</p>
+      <p>删之前先问两个问题：有没有正在跑的任务在引用这段素材？有就拒绝，并且提示先把那个任务取消。会不会有别的记录在引用它，比如字幕行？有就拒绝，并且说清楚为什么。这一步是为了不把数据库外键的报错直接甩给用户，「删除失败：违反外键约束」对谁都没用。</p>
+      <p>然后是执行顺序：先在一次提交里把数据库记录删掉，提交之后，再去删磁盘上的文件。</p>
+      <p>顺序反过来就麻烦了：先删文件再删行，中间任何一步失败，结果就是「记录还在，文件没了」，比孤儿文件难收拾得多。孤儿文件是磁盘上有、数据库里没有，清理任务能捞走；记录还在文件没了，用户点进去是一个打不开的空壳，而且你不知道该删的是哪一个。</p>
+      <p>磁盘删除失败只记日志，不报错。数据库行已经提交了，接口就不要再给前端添堵，孤儿文件留给清理任务回收。</p>
+      <p>素材管理这一段有个好处：对错非常容易验收，也不用等后面的步骤做完。上传一段合法视频，看存储目录是不是按租户分开了；拿别的租户的编号来取，是不是回同一个「不存在」；拖一下进度条，看是不是 206；删一段被引用的素材，看是不是被拦住并说清原因；再删一段没人引用的，看数据库行没了、磁盘文件也没了。</p>
+      <p>五件事走一轮，比想得快。</p>
+      <p>一段视频管得好不好，不看它播得顺不顺，看它在最不该出现的那个账号下会不会被播出来。</p>
+      <p>---</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>

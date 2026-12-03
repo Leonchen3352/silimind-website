@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>新员工进来的第一周，谁能看到哪部分客户</title>
+  <meta name="description" content="新员工入职第一周的客户可见性问题：客户跟公司走还是跟人走，归属规则、权限分层、离职交接的四层框架。" />
+  <link rel="canonical" href="https://www.silimind.net/blog/new-hire-crm-visibility" />
+  <meta property="og:title" content="新员工进来的第一周，谁能看到哪部分客户" />
+  <meta property="og:description" content="新员工入职第一周的客户可见性问题：客户跟公司走还是跟人走，归属规则、权限分层、离职交接的四层框架。" />
+  <meta property="og:url" content="https://www.silimind.net/blog/new-hire-crm-visibility" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "新员工第一周，谁能看到哪部分客户",
+    "description": "新员工入职第一周的客户可见性问题：客户跟公司走还是跟人走，归属规则、权限分层、离职交接的四层框架。",
+    "datePublished": "2026-12-03",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/blog/new-hire-crm-visibility"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/new-hire-crm-visibility" />
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/new-hire-crm-visibility" />
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/new-hire-crm-visibility" />
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/new-hire-crm-visibility" />
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/new-hire-crm-visibility" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>新员工第一周，谁能看到哪部分客户</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>销售部来了个新人，第一天上午什么也没干成。</p>
+      <p>他不是懒。只是登录进去以后，客户列表是空的。人事说资料都在系统里，他刷新了三遍，页面还是那几行字。也没人告诉他该找谁，今天就该打哪几个电话。</p>
+      <p>（这个场景是把多家公司的共性情况合并还原出来的，不是某一家公司的真实记录。）</p>
+      <p>那份名单不是空的，是跟着上一个人走了。</p>
+      <p>我带销售团队这些年，见过最贵的一次交接，两边都以为对方在处理。等到一周以后才发现，那批客户已经没人碰过。客户还在系统里，只是没有人负责。</p>
+      <h2>离职那天最贵的不是客户，是没人知道客户在哪</h2>
+      <p>老销售离职的常见操作是把客户导成表格文件发到群里，把往来记录留在自己的私人账号里，把客户归属一改拉倒。前两件谁都看得见，第三件没人看得见。</p>
+      <p>表格文件交得出去，归属交不出去。名字、联系方式写在表格里谁都看得到，但这个客户现在归谁跟进、上一轮谈到哪一步、下一步该找谁，这些不在表格里。新人拿到表格，看到的是一份名单，不是一份责任。</p>
+      <p>我后来给自己定了一条硬规矩：客户交接不带表格文件，只带系统里的归属关系。谁接手、什么时候接、上一轮结论是什么，三句话必须写进客户自己的记录里。三句话写不下来的交接，等于没交接。</p>
+      <h2>客户跟人走，还是跟公司走</h2>
+      <p>客户是公司的。这句话配到系统里，就变成一个很具体的问题：那归属到底跟着谁走。</p>
+      <p>我的答案是，客户跟公司走，跟人走的是责任。我觉得这两个说法差别很大。</p>
+      <p>责任的意思是：谁在跟、什么时候要回、谁离职要交出去。这三件事挂在人身上，客户的归属本身不跟着人动。人换岗、离职、调去另一个团队，客户还是那个客户，公司还是那家公司。</p>
+      <p>所以跟进记录必须跟着人走。记录是过程，客户是资产。把客户的往来记录留在老销售的私人账号里，等于把资产的责任人换成了空气。人一走，资产还在，责任没了。</p>
+      <p>还有一个容易被漏掉的点：同一个客户在系统里存了两份，靠同一个手机号、同一个邮箱判重。合并两条记录的时候，要合的从来不只是字段，还有归属。合并之后这份客户归谁，必须有人拍板，不能让它按某条旧记录的默认写法留着。合并规则里的默认值，是最容易藏雷的地方。</p>
+      <h2>可见范围其实有四层，大多数人只配了第一层</h2>
+      <p>老板问我，权限是不是配好就行。我说不是，配的是门，人是钥匙，人会换。</p>
+      <p>常见的可见范围分四层，每一层管一个不同的问题。只配第一层，多数公司就是这么出问题的。</p>
+      <table><thead><tr><th>层次</th><th>它管的问题</th><th>配错会出什么事</th></tr></thead><tbody><tr><td>角色层</td><td>谁能进哪扇门</td><td>越权，或者该进的门被焊死</td></tr><tr><td>归属层</td><td>这个客户归谁</td><td>老销售带走客户，新人接的是空气</td></tr><tr><td>团队与区域层</td><td>谁跟谁一起看</td><td>团队一调整，可见范围还挂在老名单上</td></tr><tr><td>受众标签层</td><td>凭什么看这份资料</td><td>数据能看、依据看不到，或者反过来</td></tr></tbody></table>
+      <p>角色层最粗，也最常被当成全部。常见角色有六个：管理员、老板、销售、市场、公司管理员、普通成员。角色不是给谁方便用的，是给不越界用的。管理员这一档有条细节常被漏掉：管理员不能给自己降级，也不能把仅剩的那位管理员降掉。这不是苛刻，是防止有人把权限收拾到一半，全公司的人包括收拾权限的那个人都进不去。</p>
+      <p>归属层管责任，上面说过。</p>
+      <p>团队与区域层最容易漏，因为团队是活的。有人换区域、有人调组、有人离职补人，团队名单天天在变，可见范围不会自己跟着变。一套系统服务多家公司的时候，这个边界要在数据层按租户切干净，不能靠界面上少显示几个字段糊弄过去。</p>
+      <p>受众标签层管资料。同一个销售，他在客户数据的世界里能看到 A，在文档资料的世界里应该能看到 B。这层最容易没人管，因为它跟前三层不在一个地方。前三层都是数据侧，受众标签是资料侧。两边对不上就会出现很别扭的情况：数据能看、依据看不到，新人拿着客户的电话去问同事要方案，那份方案凭什么给他看；反过来，资料能看、数据看不到，读到的东西和手上这个客户对不上号。</p>
+      <p>一份文档上传的时候打一个受众标签，销售、市场、全员三档。列表、检索、AI 助手读的要是同一个口径。三处不一致，问题会以最难查的形式冒出来。</p>
+      <h2>新人第一周，可见范围应该是一张逐步放权表</h2>
+      <p>我的原则是：默认最小可见，放权靠动作，不靠默认。我认为这条比配权限本身重要。</p>
+      <p>默认给到最小的那一档，然后靠一个个具体动作往上加。这句话反过来也成立：不要因为某人今天表现好，就把他后面的默认档位一起调宽。</p>
+      <p>第一周我一般这么排：</p>
+      <p>第一天，只给两档，全员可见，加上他自己名下。第三天加团队范围，同组同事的客户他能看见，但只是看得见，不代表他能改归属。第二周再加区域范围，给这一档之前，先看看他这一周的判断力。</p>
+      <p>每加一档都是一次动作，有人点确认，有人记下为什么加，不是改一个默认值。默认值是给全员兜底的，放权是给具体人的，这两件事混在一起，后面就分不清谁为什么能看到某条客户。</p>
+      <p>资料那边跟同一个节奏走。第一周先给全员档，等他要开始写方案了，再给销售那一档。</p>
+      <h2>离职那天的四件事</h2>
+      <p>离职清单不该只有一行停用账号。我一般要求四件事当场做完。</p>
+      <p>客户归属改到接手人名下，不要丢进公海。丢公海是下策，等于让客户自己重新排队。</p>
+      <p>跟进记录留档在客户身上。聊天记录、拜访纪要、来往时间线都归到这个客户名下。老销售私人账号里的内容，请他补一段关键结论进去，人走了，判断依据还在。</p>
+      <p>可见范围收回，并且是有记录地收回。老销售的账号停掉，保留可查的历史记录，方便日后对账。这一步要人来点，系统不会替你做。</p>
+      <p>交接人是谁。这一条不能自动化：离职员工在离职当天，和新人一起把名单过一遍，一人念一人记。这是我坚持留在人工这一步的事。</p>
+      <p>这套办法不解决客户数据本身脏的问题，也不解决新人业务能力的问题。它只保证一件事：人换了，看得见的名单不会跟着乱掉。</p>
+      <p>权限配完只是把门装上了。人走的时候门还会不会关，这套设计才算被考过。</p>
+      <p>---</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>

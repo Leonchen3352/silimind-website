@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>고객이 같은 질문을 세 번 했다면, 답은 같아야 하는가</title>
+  <meta name="description" content="영업이 묻고, 사장이 묻는다——답과 근거도 달라야 하는가." />
+  <link rel="canonical" href="https://www.silimind.net/ko/blog/same-question-three-answers" />
+  <meta property="og:title" content="고객이 같은 질문을 세 번 했다면, 답은 같아야 하는가" />
+  <meta property="og:description" content="영업이 묻고, 사장이 묻는다——답과 근거도 달라야 하는가." />
+  <meta property="og:url" content="https://www.silimind.net/ko/blog/same-question-three-answers" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "同一句话，三个人问，答案该不该一样",
+    "description": "同一个问题三种角色问，答案和依据该不该不同：受众隔离、引用粒度、列表检索调用三处同口径的知识库设计。",
+    "datePublished": "2026-12-03",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/blog/same-question-three-answers"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/same-question-three-answers" />
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/same-question-three-answers" />
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/same-question-three-answers" />
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/same-question-three-answers" />
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/same-question-three-answers" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>同一句话，三个人问，答案该不该一样</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>一个技术问题，一天里被问了三次。</p>
+      <p>老板在群里问："这个型号到底能不能用在我们新客户那台设备上？"</p>
+      <p>销售总监转来客户的追问："你们上次说的跟这次说的不一样，到底哪个对？"</p>
+      <p>FAE 在工位上查："这个参数的表述到底在哪一页？"</p>
+      <p>（以上场景是把多家公司的共性情况合并还原的，不是某一具体客户的真实记录。）</p>
+      <p>三个人问的是同一件事，答案却不可能一模一样：老板要一个能拍板的结论，销售总监要一封能直接发出去的话，FAE 要页码和版本。</p>
+      <p>我在带技术团队的这几年，这种对话我听过的次数比自己回答的次数多。后来才想明白一件被很多人搞混的事：<strong>答案可以不同，依据不能不同</strong>。角色决定"怎么说"，不决定"事实是什么"。</p>
+      <h2>同一句问题，三个人问，你要的是三个答案还是一个</h2>
+      <p>先说结论：你要三个答案，但前提是你清楚，这三个答案底下压着的是同一份事实。</p>
+      <p>我见过太多团队把这件事做成"一个答案发给所有人"。老板读不完，销售不知道哪句能发给客户，FAE 还得自己翻手册。</p>
+      <p>正确做法是按提问者拆开，拆详略和口气，不拆结论。</p>
+      <table><thead><tr><th>提问的人</th><th>他要解决的事</th><th>按角色分层，他应该查到的范围</th><th>答案要不要不一样</th></tr></thead><tbody><tr><td>老板 / 管理员</td><td>这条产品线还要不要投入</td><td>全部</td><td>要，但只能换说法和详略</td></tr><tr><td>销售总监</td><td>客户在催一封回信</td><td>全员 + 销售</td><td>要，但每个数字都要能回指原文</td></tr><tr><td>FAE / 技术负责人</td><td>参数在哪一页、是不是最新版</td><td>全员 + 销售 + 自己上传的</td><td>要，他要多一层出处和版本细节</td></tr></tbody></table>
+      <p>关键不是"三种答案"，而是<strong>检索范围本身该分层</strong>。</p>
+      <p>"谁能登录"和"能看到哪份资料"本来就是两件事。销售只该看到全员可见的和销售自己的。麻烦在于：<strong>分层必须贯通到检索层，不能只停在列表页</strong>。一份文档列表里看不见、问答时却能答出来——出了事说不清。</p>
+      <p>所以每份文档上传时要打一个受众标签，三档就够：销售、市场、全员。这类隔离要真起作用，靠的是列表、检索、AI 员工调库那条通路同一个口径，哪一处放行、哪一处挡住，都要能解释得通。</p>
+      <p>打标签这一步是人做的：未打标的存量文档按全员处理，先别动。</p>
+      <h2>答案可以不同，依据不能不同</h2>
+      <p>这是全文最要紧的一句，展开说。</p>
+      <p>假设一个技术问题："这东西在某个高温工况下能不能用？"</p>
+      <p>销售版可以写："高温工况我们做过类似配合，具体参数我请技术同事确认后同步给您。" 技术版必须写清：标准上限是多少，超过哪一段要配什么。</p>
+      <p>两份都可以成立，但前提是：<strong>销售版里不能自己冒出第二个数字</strong>。一旦销售版写了个别的温度，它就不再是措辞差异，而是两个答案。两个答案必有一错——依据只有一份。</p>
+      <p>我给自己的判断线就三条，先说清楚，这是我给自己定的，不是行业标准。</p>
+      <p>第一条，省略可以，替换不行。少说一段不违规，换一个数是造事实。第二条，同一事实问题，两个角色的结论必须一致。一个写全、一个简略可以，一个说行、一个说不行就不行。第三条，答案里出现事实性数字，就回原文核一次版本。这一步是流程要求，不是模型能替的。</p>
+      <p>销售总监很爱提一个要求："让 AI 按我们的话术改一改。" 我后来改了习惯：改的是语气，不是事实。每次让 AI 改写，都要求它把引用的文档名和章节原样留着——出处一删，没人能复核。</p>
+      <h2>引用追踪到底追到什么粒度</h2>
+      <p>一套值得采纳的做法是：客户消息里来了一个技术问题，就出一份带出处的回复草稿挂在旁边；发不发，由人点。这是"半自动确认"——AI 出稿，人拍板。</p>
+      <p>这里说的是这种做法的边界，不是评价哪套现成系统。这种设计里，引用出处常展示为文档名加页码或章节。但有个区分要在评估前说清，卡住的多半在这：</p>
+      <p><strong>给你看的是展示形式；记录引用关系的那一层，认的是"这份草稿引用了哪几份文档"这件事本身。</strong> 追踪粒度是<strong>文档级</strong>，不是句子级。</p>
+      <p>它能回答：这个答案靠哪几份资料；这几份是不是最新版；换了人接手追溯链还在不在。</p>
+      <p>它回答不了：这句话从哪个文件的哪一段拼出来的；措辞有没有超出原文；两份草稿是不是用了同一份旧文档。</p>
+      <p>这几条限制直接变成一条采购动作：别问供应商"能不能追到句子"，先问"引用追踪到哪一级"。文档级已够回答"这份资料是不是最新版"；若对方宣称能追到每一句的来源，让他当场演示——把那份文档改一个字，看追踪会不会跟着变。</p>
+      <p>我的用法很土但有效：把"出处那行"当成发布前的必看项。不是看答案顺不顺，是看引的文档新不新。</p>
+      <h2>三件事 AI 能替你做，三件它不能</h2>
+      <p>它能替你做三件。一是翻出相关段落，不用你在七个文件夹里找那本手册。二是写成通顺草稿，省掉打字排版，也省掉从零组织语言。三是标出它引了哪几份文档，出处跟着草稿走。</p>
+      <p>它不能替你做三件。第一件，判断这份文档是不是最新版。依据不在模型里，模型看到的是上传那一刻的文件。版本靠流程管：新版本替换上传，旧版留档可回滚，作废的标成"已失效"，让检索不再命中。这是流程活，不是智能活。第二件，判断答案对这个客户的项目是否适用。能不能用，要看这颗料、那条产线、客户自己的工况。第三件，承担答错的后果。客户隔一周追问"你们上次是不是这个意思"，回话的是人。</p>
+      <p>"AI 打杂、人做决策"在这块的具体形态，落点就在这三件不能做的上面：AI 出待确认的回复稿和出处，人（FAE 或技术负责人）看一眼引言那行，再决定发不发。连发出去也是人点的。把这一步交给工具，是把责任一起交出去。</p>
+      <h2>本周能做的三步</h2>
+      <p>别一上来做全量知识库治理，投入产出不划算。三步就够。</p>
+      <p><strong>第一步，给文档打受众标签。</strong> 三档：销售、市场、全员。存量没标签的按全员处理。第一遍只挑最明显的：只销售该看的、只市场该看的。</p>
+      <p><strong>第二步，在库里挑 3 份文档，写清"谁都能看"和"只能内部看"。</strong> 不做全量盘点，挑风险最高的：销售觉得"市场不该看到"却没打标签的资料。</p>
+      <p><strong>第三步，定一条规矩：出处那行没看，不准发。</strong> 最便宜，也最容易被跳过。发出去前眼睛在出处上停两秒。</p>
+      <p>做完这三步，团队里最常问的那句话会变。以前问"这个能不能用"，现在问"依据在哪一版"。</p>
+      <p>答案可以因人而异，依据不能。同一份事实、同一个数字、同一个版本——这是唯一不能按角色分叉的东西。</p>
+      <p>---</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>

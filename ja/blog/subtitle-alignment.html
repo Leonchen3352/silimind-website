@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>実撮動画の字幕付け5つの判断</title>
+  <meta name="description" content="字幕のずれは3種類の病。焼き込み前の5つの判断。" />
+  <link rel="canonical" href="https://www.silimind.net/ja/blog/subtitle-alignment" />
+  <meta property="og:title" content="実撮動画の字幕付け5つの判断" />
+  <meta property="og:description" content="字幕のずれは3種類の病。焼き込み前の5つの判断。" />
+  <meta property="og:url" content="https://www.silimind.net/ja/blog/subtitle-alignment" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "字幕对不齐，是三种病",
+    "description": "给实拍视频配字幕的五个判断：字幕对不齐分三种病，时间码、断句、吞字各有判断标准和补救办法，烧录前把参数摆到明面上。",
+    "datePublished": "2026-12-03",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/blog/subtitle-alignment"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/subtitle-alignment" />
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/subtitle-alignment" />
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/subtitle-alignment" />
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/subtitle-alignment" />
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/subtitle-alignment" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>字幕对不齐，是三种病</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-03">2026年12月3日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>给一段客户口述视频配字幕这件事，我一开始就走错了判断顺序，来回对了四十分钟。</p>
+      <p>那段视频一分多钟，讲的是车间里一台设备的工序。字很快就出来了，看上去也对，可放回画面就是不对：屏幕上打的是这几个字，人嘴里说的也是这几个字，可字幕出现的时刻比声音早了大约小半拍。第一遍我以为是剪得太快，把片子放慢了看。第二遍以为是字幕的位置挡住了什么，调了字号和上下位置。第三遍才反应过来，可能不是剪的问题，是字和声音本来就没对上。</p>
+      <p>那天我做的第一件事，是把字幕从成品里拿出来看，不看画面，只对着声音过一遍。</p>
+      <p>（这段是我把几次类似情况合并还原的典型场景，不是某一次具体的线上事故。）</p>
+      <h2>字幕对不齐，其实是三种病</h2>
+      <p>很多人把“对不齐”当成一件事来治，它其实是三种。三种病的区别不在“准不准”，而在“你这次该动哪个字段”。分错了，改得越勤，废片越多。</p>
+      <table><thead><tr><th>这叫什么</th><th>你看到的样子</th><th>该动的地方</th></tr></thead><tbody><tr><td>识别错</td><td>字本身就不对，厂名、型号、产品名写成了同音字</td><td>只换字，时间码别动</td></tr><tr><td>切分错</td><td>一条字幕塞了两句话，或者半句话被切成两条</td><td>重新断句，改的是文本边界</td></tr><tr><td>时间轴错</td><td>字和句子都对，可出现的时间比声音早或晚</td><td>动起止时间码，一个字都别改</td></tr></tbody></table>
+      <p>三种病有个共同点：改错地方比不改更糟。把识别错当成时间轴错，挪一挪时间码，字幕看上去是“准了”，其实声音和字还是两回事；把时间轴错当成识别错去换字，换完发现字本来就没错，问题原地不动。</p>
+      <p>还有一句要说在前面：字幕这件事里，“识别”只占一小半。真正让人返工的是后头两样。</p>
+      <h2>先看哪一种：顺序决定你要改多少字</h2>
+      <p>我的顺序是：先对首字，再看切分，最后才碰错别字。</p>
+      <p>先拿一条字幕，从它的起始时间码开始听，第一个字出音的时刻和字幕出现的时刻差多少。差得多，问题在时间轴，不在字。如果一条一条往下听，首字都能对上，才值得一个字一个字地挑错。顺序反过来，你会花大把时间改错别字，而错误根本不在那里。</p>
+      <p>再看有没有哪条字幕塞了两句话。判断办法很土：把那条字幕读出来，看读完要不要换一口气。一条字幕如果读着要吸气，屏幕上的读者也得吸气，多半是切分错了，不该是一条。</p>
+      <p>错别字放到最后。厂名、设备型号、人名、地名是最容易错的几类。处理办法是列一份白名单，把厂里常用的词写进去，每次转写完先对白名单，再看别的字。</p>
+      <p>这套顺序之所以值得单列，是因为字幕是可以按条改的。转写出来的东西是一条条带起止时间码和文本的记录，逐条改、校对完回存，也能单条取用、单独导出成 SRT 字幕文件。“改一处”不等于重做一遍，这让“先判断再动手”这件事在操作上是可行的。</p>
+      <h2>五条能直接照做的规则</h2>
+      <p>一条只放一个意群。别把两句话塞进一条，哪怕多花两秒。屏幕上的字不是你的口播稿，是给眼睛扫的。</p>
+      <p>单行长度以“一眼读完不换气”为准。我不背字数，因为每个人的阅读速度不一样，我按自己的速度卡。这个数你自己试几遍就出来了，比抄别人的数字准。</p>
+      <p>留出说话人换气位。有人换气的地方，字幕之间就该断开，不要把停顿吃掉。字幕的规整有一条原则：过短的一条不会跨过中间的停顿跟前一条硬合并，中间那段空档留着，读起来才有停顿感。</p>
+      <p>专有名词走白名单。厂名、型号、客户名先建一份词表，宁可麻烦一点，也比每次重打一遍强。</p>
+      <p>烧进画面之前，先把声音和字从头通读一遍，确认是同源的。烧字幕这一步还有个具体的坑：把字烧进画面需要运行环境里有中文字体，字体没就位时，烧出来不是方块就是空白。这跟字幕内容没关系，是字形渲染的问题。所以别整段烧完再看，先烧个小样看首帧。</p>
+      <p>顺便说一句，这份转写不是只能待在视频里。转写的文字可以接着改成一篇图文草稿，进内容编辑器继续改，改完再发。草稿就是草稿，不是成稿。</p>
+      <p>还有几样参数得摆在明面上：起止秒数、用的是哪一条字幕轨、画面是 9:16 竖版还是 16:9 横版，字号多大、字放在上边还是下边。看不见这些，出了废片无从排查，只能整段重来。字号也不是越大越好，竖版画面里字占满了，留给画面本身的空间就没了，人看着累。</p>
+      <p>位置别贴边。横转竖有两种做法，模糊补边和居中裁切，居中裁切会把左右切掉，字幕左右能留的空白也跟着变窄，你按横版排好的位置在竖版里就显得太挤。这个要提前想，不是烧完再调。</p>
+      <h2>烧字幕之前，先把参数摆到明面上</h2>
+      <h2>先做三十秒样片</h2>
+      <p>我现在不做整段，从一段三十秒开始。</p>
+      <p>三十秒里挑三个点：一个安静处、一句长话、一个语速最快的地方。逐句对时间，对得上再往上做。三十秒过一遍花不了多少时间，整段做完再发现全是时间轴错，返工量要大得多。</p>
+      <p>还有一件事在样片之前就要看：录的时候环境有多吵。车间里机器一响，人声就被压下去一截，字幕再准也没用，听不清的字和听不清的话是同一个毛病。录音这一关不是剪辑能补的，只能下次去现场之前先把麦放对位置。</p>
+      <p>素材本身也有个前提：单文件上限 500MB，格式收 mp4、mov、webm，超了或者格式不对会被直接拒。长素材先在手机或相机里剪短再传，别等传不上去再回头找原因。</p>
+      <p>字幕做得好不好，不看它有多精准，看有没有人愿意一眼读完。字都在，观众还是划走了，那这四十多分钟就白花了。</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>
