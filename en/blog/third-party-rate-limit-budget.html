@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Three Requests a Second: Counting the Traffic Bill Before You Integrate an External System</title>
+  <meta name="description" content="Count the traffic bill before integrating: what the three tiers of rate limiting mean, why retries must be selective, how pagination resumes, per-call budget caps, and eight questions to ask first." />
+  <link rel="canonical" href="https://www.silimind.net/en/blog/third-party-rate-limit-budget" />
+  <meta property="og:title" content="Three Requests a Second: Counting the Traffic Bill Before You Integrate an External System" />
+  <meta property="og:description" content="Count the traffic bill before integrating: what the three tiers of rate limiting mean, why retries m" />
+  <meta property="og:url" content="https://www.silimind.net/en/blog/third-party-rate-limit-budget" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "接外部系统前，先算清流量账",
+    "description": "接第三方接口前先算流量账：三档限流各自的含义、重试为什么得挑着来、分页续跑怎么做、按次计费的预算上限，以及接之前要问的八个问题。",
+    "datePublished": "2026-12-04",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/blog/third-party-rate-limit-budget"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/third-party-rate-limit-budget" />
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/third-party-rate-limit-budget" />
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/third-party-rate-limit-budget" />
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/third-party-rate-limit-budget" />
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/third-party-rate-limit-budget" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>接外部系统前，先算清流量账</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-04">2026年12月4日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>下午三点过一点，群里甩进来一张截图：同步任务 30% 失败。发截图的同事刚开完会回来，第一句话是「是不是我们把代码写错了」。</p>
+      <p>说实话，我先看的不是代码，是时间。三点这个点太巧了。第三方接口的限制往往是三档一起来的：每秒（或每分钟）几次、每天总量多少、单次返回多少条。前两档里最容易被漏算的是第二档。我见过的形态基本都长一个样：每秒的窗口压住了，单页条数也控制了。然后下午三点，全天额度耗尽，从这一刻起每个请求都撞墙，越重试越糟。</p>
+      <h2>先分清是谁在限你</h2>
+      <p>429 只是一个数字，背后可能是几件完全不同的事。把症状和原因对上，比急着改代码有用。</p>
+      <table><thead><tr><th>你看到的症状</th><th>多半是哪一档在限</th><th>第一反应</th></tr></thead><tbody><tr><td>失败集中在整点或每分钟开头</td><td>每秒或每分钟的窗口太小</td><td>自己先节流，别让重试挤进同一个窗口</td></tr><tr><td>上午正常，午后成片失败</td><td>每天总量耗尽</td><td>一天的额度要提前分，重要查询留出优先量</td></tr><tr><td>单页数据总缺尾巴</td><td>单次返回条数上限</td><td>页大小压到对方上限以内，宁可多翻几页</td></tr><tr><td>429 且带 Retry-After</td><td>对方明确给了等待时间</td><td>按它说的时间等，别自己猜</td></tr><tr><td>重试越试失败率越高</td><td>惩罚型限流</td><td>停手熔断半小时，同时通知人</td></tr></tbody></table>
+      <p>有个前提要先交代：这三档经常同时存在，对方的文档未必写在同一页。接之前一个个问清楚，缺一个数就去问对方，别猜。</p>
+      <h2>重试得挑着来</h2>
+      <p>我一直觉得 429 不是噪声，是对方在跟你说话。可不是每个失败都值得重试。</p>
+      <p>可以重试的是这几类：网络超时、连接被重置、429、502、503、504。重试只会更糟的是这几类：400 说明你的参数错了，401 和 403 是凭证或权限出了问题，404 是路径不对。拿同一个请求再砸一遍，除了让限流雪上加霜，没有任何产出。</p>
+      <p>真正让我后背发凉的是重试风暴。任务失败触发重试，五台机器同时在跑，等于自己对自己发起了一次限流。所以重试必须有形状，下面这段可以直接抄：</p>
+      <p>``<code> 退避从 2 秒起，翻倍，封顶 60 秒 最多重试 5 次 遇到超时或 429, 502, 503, 504: 响应里有 Retry-After 就按它说的等 没有就睡一个退避时长再发 连续吃到 5 次 429, 停, 熔断 30 分钟, 告警给真人 遇到 400, 401, 403, 404: 停下报错给人, 一遍都不重试 </code>``</p>
+      <p>还差一块是幂等。查询类请求天然幂等，重发没有副作用。写入类请求必须带上你自己生成的请求号，这样一次操作哪怕重发三次，对方那边的账也只记一次。对方不认这个号也没关系，至少你自己这边的对账记录能靠它去重。</p>
+      <h2>拉历史数据，断了要能接着跑</h2>
+      <p>真正费额度的是第一次接入时的历史数据回补。几万条记录，几十上百页，跑到一半断了怎么办？从头再来，额度和钱双输。</p>
+      <p>我第一次接一个广告投放后台的时候，照着官方文档把翻页写完，用假凭证把鉴权失败的分支测得干干净净。真凭证一发过去，翻页游标的名字跟文档对不上，个别字段也漂移了，第一周修了三轮。从那以后我给自己立的规矩是：照文档写的接口，排期默认第一周要修三轮。</p>
+      <p>续跑的办法很土，但管用。拉之前先按天或按页分片，每片一个编号。每拉完一片，先落库，再把「这片完成、下一个锚点在哪」写进自己的进度记录，然后才拉下一片。中途断了，重启后读进度记录，从上次的锚点接着走。这里有个细节：有的游标带有效期，过期就得把当前这一片从头重拉，所以分片别切得太大，每一片的规模要压在重跑得起的范围内。全部跑完，拿自己落库的总条数跟对方给的总数核对，对不上就把缺口那几片单独重拉。多花一轮核对，好过从头再来。</p>
+      <h2>比流量更要紧的是钱的账</h2>
+      <p>按次计费的数据源，流量账就是钱账。两件事要在接入之前做。</p>
+      <p>单价要在接入那一刻就公开。接进去之后才知道每次调用多少钱，这个决定就已经错了一半。我们接的按次计费的源，注册的时候单价就摆在明面上，接之前就能算出回补一次全量历史大约要花多少。</p>
+      <p>另一件事是给调用设天花板。我们给每个团队默认留了一个日调用上限，起初按几百次估的。这个数不精确，也不需要精确，它的作用是把事故从「预算被打光才发现」提前成「碰到天花板就报警」。天花板设低了，代价是回来调一次。不设，代价是预算见底才知道。</p>
+      <p>我自己习惯把三个数写在同一页：每次调用多少钱、一天最多调多少次、一个月封顶多少。三个数凑齐，十分钟就能判断这笔生意做不做，而不是接完再后悔。</p>
+      <h2>接之前先问八个问题</h2>
+      <p>在我看来，这张清单值一次评审会。里面有一半的问题，是吃过亏才补上的。</p>
+      <ol><li>限的是哪几档？每秒几次、每天几次、单页多少条，三个数都要齐。</li><li>超限返回什么？是 429 还是 200 里塞错误码？带不带 Retry-After？</li><li>计费怎么算？按成功算还是按发出算？失败的请求收不收钱？</li><li>翻页用什么？页码还是游标？游标多久过期？</li><li>这个凭证能读什么、不能碰什么？写权限能不能关掉？</li><li>同一个请求发两次，对方记一次还是记两次？</li><li>历史数据能回溯多久？拉全量要不要单独授权或加钱？</li><li>它挂了或者超限了，业务拿什么顶？告警发给谁？</li></ol>
+      <p>第五个问题是被人际关系教的。做投放数据这块的时候，客户的开户和充值在代理商手里，那套账号的所有者不是我们，所以我们从头就只拉账户信息、计划列表、报表这三类只读数据，调价、改预算、代开户一个都不碰。这不是能力边界，是权限边界。钱不是我们的，扳手就不能握在我们手里。</p>
+      <p>交代一下身份。我们做的是把客户自己的数据源和他自己的 CRM 接起来，上面这笔账，我们自己天天在算。账算在前面是成本，算在后面是事故。</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>
