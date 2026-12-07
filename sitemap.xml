@@ -458,7 +458,31 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
-    <url>
+      <url>
+    <loc>https://www.silimind.net/blog/confirm-before-write-preview-card</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/confirm-before-write-preview-card</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/confirm-before-write-preview-card</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/confirm-before-write-preview-card</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+<url>
     <loc>https://www.silimind.net/blog/third-party-rate-limit-budget</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
