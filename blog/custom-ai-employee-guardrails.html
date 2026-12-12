@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>越懂业务的人，越容易被 AI 带偏：自己搭一个数字员工，该管住哪几件事</title>
   <meta name="description" content="自己搭数字员工的五件事：数据域、技能白名单、使用分析、回滚，越懂业务的人越容易被 AI 带偏的原因和管法。" />
   <link rel="canonical" href="https://www.silimind.net/blog/custom-ai-employee-guardrails" />
@@ -45,15 +48,15 @@
   </script>
   <style>
     :root {
-      --bg-primary: #0a0a0f;
-      --bg-secondary: #12121a;
-      --bg-card: #16161f;
-      --accent: #6366f1;
-      --accent-light: #818cf8;
-      --text-primary: #f0f0f5;
-      --text-secondary: rgba(240,240,245,0.6);
-      --border: rgba(99,102,241,0.08);
-      --border-hover: rgba(99,102,241,0.25);
+      --bg-primary: #f7f4ec;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --accent: #9141f0;
+      --accent-light: #a96bf5;
+      --text-primary: #1a1a1a;
+      --text-secondary: rgba(26,26,26,0.7);
+      --border: rgba(26,26,26,0.1);
+      --border-hover: rgba(26,26,26,0.1);
       --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -68,7 +71,7 @@
     /* Nav */
     .nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(10,10,15,0.9);
+      background: rgba(247,244,236,0.9);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       height: 64px;
@@ -78,7 +81,7 @@
       height: 100%; display: flex; align-items: center; justify-content: space-between;
     }
     .nav-logo {
-      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      font-size: 20px; font-weight: 700; color: #6a1fd4;
       text-decoration: none; letter-spacing: 1px;
     }
     .nav-links { list-style: none; display: flex; gap: 32px; }
@@ -99,7 +102,7 @@
     .article-header h1 {
       font-size: 32px; font-weight: 700; line-height: 1.3;
       margin-bottom: 16px;
-      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      background: linear-gradient(135deg, #9141f0, #9141f0);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -111,7 +114,7 @@
     }
     .back-link {
       display: inline-flex; align-items: center; gap: 6px;
-      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      color: #6a1fd4; text-decoration: none; font-size: 14px;
       margin-bottom: 24px; transition: color 0.2s;
     }
     .back-link:hover { color: var(--text-primary); }
@@ -149,7 +152,7 @@
       padding: 2px 8px;
       border-radius: 4px;
       font-size: 14px;
-      color: var(--accent-light);
+      color: #6a1fd4;
     }
     .article-body pre {
       background: var(--bg-secondary);
@@ -167,19 +170,19 @@
       max-width: 100%; border-radius: 8px; margin: 24px 0;
     }
     .article-body a {
-      color: var(--accent-light); text-decoration: underline;
-      text-decoration-color: rgba(129,140,248,0.3);
+      color: #6a1fd4; text-decoration: underline;
+      text-decoration-color: #6a1fd4;
       transition: text-decoration-color 0.2s;
     }
     .article-body a:hover {
-      text-decoration-color: var(--accent-light);
+      text-decoration-color: #6a1fd4;
     }
 
     /* Footer */
     footer {
       text-align: center; padding: 40px 32px;
-      border-top: 1px solid var(--border);
-      color: var(--text-secondary); font-size: 13px;
+      border-top: 1px solid rgba(145,65,240,0.08);
+      color: rgba(240,240,245,0.6); font-size: 13px;
     }
 
     @media (max-width: 768px) {
@@ -188,6 +191,14 @@
       .article-body h2 { font-size: 20px; }
       .nav-links { display: none; }
     }
+    /* ===== 品牌改版（2026-12）：新 logo；导航与页脚向首页看齐 ===== */
+    a.logo-link{display:inline-flex;align-items:center;text-decoration:none}
+    img.logo-img{display:block;height:24px;width:auto}
+    img.logo-img-light{filter:brightness(0) invert(1)}
+    .sm-nav{background:rgba(247,244,236,.93);border-bottom:1px solid rgba(26,26,26,.12)}
+    footer{background:#141414;color:rgba(255,255,255,.62);border-top:0}
+    footer a{color:rgba(255,255,255,.82)}
+    footer a:hover{color:#fff}
   </style>
   <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/custom-ai-employee-guardrails" />
   <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/custom-ai-employee-guardrails" />
@@ -198,7 +209,7 @@
 <body>
   <nav class="nav">
     <div class="nav-inner">
-      <a href="/" class="nav-logo">SiliMind</a>
+      <a href="/" class="nav-logo logo-link"><img src="/images/logo-silimind.svg" alt="SiliMind" class="logo-img" width="103" height="24" decoding="async" /></a>
       <ul class="nav-links">
         <li><a href="/blog/" class="active">Blog</a></li>
         <li><a href="/#features">核心能力</a></li>
