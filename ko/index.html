@@ -1446,6 +1446,13 @@
       .hero-screen.ai-lead .leader-card .closing{letter-spacing:.6px}
     }
     @media (max-width:640px){.hero-screen.ai-lead .masters-row{grid-template-columns:1fr}}
+    /* 老板 2026-12-12 22:04：首屏补上中文首页那张品牌拼块图（桌面左文右图，窄屏图在文字下方） */
+    @media (min-width:961px){
+      .hero .hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;max-width:var(--max-width)}
+    }
+    .hero-art{min-width:0}
+    .hero-art img{display:block;width:100%;height:auto}
+    @media (max-width:960px){.hero-art{width:100%;max-width:560px;margin:0 auto}}
   </style>
   <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/">
   <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/">
@@ -1495,6 +1502,9 @@
         </div>
       </div>
       
+      <div class="hero-art hero-enter">
+        <img src="/images/hero-mosaic.jpg" width="1050" height="944" alt="SiliMind 브랜드 모자이크: 에이전트가 하나의 조직으로 협업하는 모습을 표현한 노랑·보라·하늘색 블록" loading="eager" decoding="async" />
+    </div>
     </div>
   </section>
 
