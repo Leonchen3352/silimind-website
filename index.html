@@ -719,7 +719,30 @@
       *{animation:none !important;transition:none !important}
       html{scroll-behavior:auto}
     }
-  </style>
+  
+    /* ===== 2026-12-12 老板审稿：思理 + 四大高手排成一排（五个首页统一，1080px 以下保持原有叠放） ===== */
+    @media (min-width:1081px){
+      #ai-partners .container{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+      #ai-partners .sec-head{grid-column:1 / -1}
+      #ai-partners .leader-card{grid-column:1;grid-row:2;display:flex;flex-direction:column;margin-bottom:0;border-radius:18px}
+      #ai-partners .leader-card .portrait-slot{width:min(100%,232px);aspect-ratio:3/4;min-height:0;max-height:none;margin:14px auto 0;border-radius:14px;border:1px solid var(--line)}
+      #ai-partners .leader-badge{top:12px;left:12px;font-size:11px;letter-spacing:.18em;padding:3px 9px}
+      #ai-partners .en-tag{top:11px;right:11px}
+      #ai-partners .leader-card .leader-info{padding:22px 22px 24px;flex:1;min-width:0;justify-content:flex-start}
+      #ai-partners .leader-card .alias-row{gap:8px}
+      #ai-partners .leader-card .alias{font-size:21px}
+      #ai-partners .leader-card .alias-title{font-size:13px;letter-spacing:.1em}
+      #ai-partners .leader-card .realname{margin-top:5px;font-size:12.5px}
+      #ai-partners .leader-card .rule{margin:16px 0}
+      #ai-partners .leader-card .opening{padding-left:0;border-left:0;margin-bottom:0;font-size:13.5px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+      #ai-partners .leader-card .skill-label{display:none}
+      #ai-partners .leader-card .skills{gap:6px;margin:18px 0 0}
+      #ai-partners .leader-card .sk{font-size:11.5px;padding:4px 9px}
+      #ai-partners .leader-card .closing{margin-top:auto;padding-top:14px;font-size:12.5px;letter-spacing:0;line-height:1.6}
+      #ai-partners .leader-card .closing::before{width:16px;height:1.5px}
+      #ai-partners .masters{display:contents}
+    }
+</style>
   <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/">
   <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/">
   <link rel="alternate" hreflang="ja-JP" href="https://www.silimind.net/ja/">
