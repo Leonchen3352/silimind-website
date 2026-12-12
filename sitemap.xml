@@ -3,7 +3,7 @@
   <!-- 多语言页面：根(中文 zh-CN) + /en/ + /ja/ + /ko/，x-default→根；URL 取自各页实际 canonical/hreflang -->
   <url>
     <loc>https://www.silimind.net/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/"/>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/"/>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/products</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/products</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products"/>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/products</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products"/>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/products</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products"/>
@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/products/sales</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/sales"/>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/products/sales</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/sales"/>
@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/products/sales</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/sales"/>
@@ -124,7 +124,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/products/sales</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/sales"/>
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/products/marketing</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/marketing"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/products/marketing</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/marketing"/>
@@ -157,7 +157,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/products/marketing</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/marketing"/>
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/products/marketing</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/marketing"/>
@@ -179,7 +179,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/products/ai</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/ai"/>
@@ -190,7 +190,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/products/ai</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/ai"/>
@@ -201,7 +201,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/products/ai</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/ai"/>
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/products/ai</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/products/ai"/>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/solutions</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/solutions"/>
@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/solutions</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/solutions"/>
@@ -245,7 +245,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/solutions</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/solutions"/>
@@ -256,7 +256,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/solutions</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/solutions"/>
@@ -267,7 +267,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/cases</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/cases"/>
@@ -278,7 +278,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/cases</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/cases"/>
@@ -289,7 +289,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/cases</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/cases"/>
@@ -300,7 +300,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/cases</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/cases"/>
@@ -311,7 +311,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/about</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/about"/>
@@ -322,7 +322,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/about</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/about"/>
@@ -333,7 +333,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/about</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/about"/>
@@ -344,7 +344,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/about</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/about"/>
@@ -355,7 +355,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/blog/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/"/>
@@ -366,7 +366,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/blog/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/"/>
@@ -377,7 +377,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/"/>
@@ -388,7 +388,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/"/>
@@ -400,487 +400,487 @@
   <!-- Blog articles — 单语言（中文），发布新文章时自动收录 -->
   <url>
     <loc>https://www.silimind.net/blog/ai-content-repurposing-workflow</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/ai-sdr-china-fit</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/b2b-content-playbook-export-teams</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/b2b-marketing-sales-platform-top7</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/content-attribution-b2b</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/contract-chat-to-pdf-ai-workflow</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/english-content-leads-solo-export-team</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/example-post</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/fenxiangxiaoke-vs-all-in-one-ai-platform</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/sensitive-action-approval-gates</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
       <url>
     <loc>https://www.silimind.net/blog/confirm-before-write-preview-card</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/confirm-before-write-preview-card</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/confirm-before-write-preview-card</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/confirm-before-write-preview-card</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
 <url>
     <loc>https://www.silimind.net/blog/third-party-rate-limit-budget</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/third-party-rate-limit-budget</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/third-party-rate-limit-budget</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/third-party-rate-limit-budget</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/delete-customer-three-gates</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/delete-customer-three-gates</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/delete-customer-three-gates</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/delete-customer-three-gates</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/video-to-article</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/video-to-article</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/video-to-article</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/video-to-article</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/ai-chat-entry-trust</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/ai-chat-entry-trust</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/ai-chat-entry-trust</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/ai-chat-entry-trust</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/subtitle-alignment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/subtitle-alignment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/subtitle-alignment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/subtitle-alignment</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/video-asset-lifecycle</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/video-asset-lifecycle</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/video-asset-lifecycle</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/video-asset-lifecycle</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/custom-ai-employee-guardrails</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/custom-ai-employee-guardrails</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/custom-ai-employee-guardrails</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/custom-ai-employee-guardrails</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/new-hire-crm-visibility</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/new-hire-crm-visibility</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/new-hire-crm-visibility</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/new-hire-crm-visibility</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/same-question-three-answers</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/en/blog/same-question-three-answers</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/same-question-three-answers</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/same-question-three-answers</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
   <url>
     <loc>https://www.silimind.net/blog/ai-quote-vs-actual-billing</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/en/blog/ai-quote-vs-actual-billing</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/ja/blog/ai-quote-vs-actual-billing</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/ko/blog/ai-quote-vs-actual-billing</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/blog/domain-to-email-hit-rate</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/en/blog/domain-to-email-hit-rate</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/ja/blog/domain-to-email-hit-rate</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/ko/blog/domain-to-email-hit-rate</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/blog/ad-click-to-crm-deal-attribution</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/en/ad-click-to-crm-deal-attribution</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/ja/ad-click-to-crm-deal-attribution</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/ko/ad-click-to-crm-deal-attribution</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/blog/crm-migration-field-mapping-checklist</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
     <url>
     <loc>https://www.silimind.net/blog/duplicate-customer-merge-data-ownership</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/chatbi-sales-manager-guide</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/sales-marketing-one-record</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/brand-search-content-gap</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/sales-weekly-report-structure</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/five-apps-one-timeline</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/visitor-identity-5-stage-merge</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/cold-email-three-tones</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/email-customer-mining</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/fae-knowledge-base-citations</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/follow-up-email-templates-20-prompts</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/lead-routing-for-telesales-teams</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/marketup-crm-integrated-platform</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/private-deployment-b2b-platform-guide-2026</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/sales-visit-recording-ai-notes</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/silimind-vs-hubspot</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/zoho-crm-content-marketing-gap</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/developers</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/developers"/>
@@ -891,7 +891,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/developers</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/developers"/>
@@ -902,7 +902,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/developers</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/developers"/>
@@ -913,7 +913,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/developers</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/developers"/>
@@ -924,7 +924,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/contact</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/contact"/>
@@ -935,7 +935,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/en/contact</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/contact"/>
@@ -946,7 +946,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ja/contact</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/contact"/>
@@ -957,7 +957,7 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ko/contact</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/contact"/>
@@ -968,49 +968,49 @@
   </url>
   <url>
     <loc>https://www.silimind.net/ai-team</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/en/ai-team</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/ja/ai-team</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/ko/ai-team</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/blog/four-teammates-vs-four-hires</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/zh/blog/four-teammates-vs-four-hires</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/ja/blog/four-teammates-vs-four-hires</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.silimind.net/ko/blog/four-teammates-vs-four-hires</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
