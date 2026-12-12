@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>お問い合わせ · SiliMind</title>
   <meta name="description" content="個人トライアル、企業プラン、ちょっとした質問まで——入り口は 3 つ、すべてここに。" />
   <link rel="canonical" href="https://www.silimind.net/ja/contact" />
@@ -47,17 +50,17 @@
 
   <style>
     :root {
-      --bg: #0b0c10; --bg-secondary: #14151b;
-      --text-primary: #f3f4f6; --text-secondary: #9ca3af;
-      --accent: #6366f1; --accent-hover: #4f46e5; --accent-light: #818cf8;
-      --border: rgba(255,255,255,.08); --border-hover: rgba(129,140,248,.4);
+      --bg: #f7f4ec; --bg-secondary: #ffffff;
+      --text-primary: #1a1a1a; --text-secondary: rgba(26,26,26,0.7);
+      --accent: #9141f0; --accent-hover: #6a1fd4; --accent-light: #a96bf5;
+      --border: rgba(26,26,26,0.1); --border-hover: rgba(26,26,26,0.1);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.7; }
-    a { color: var(--accent-light); }
+    a { color: #6a1fd4; }
     .wrap { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
     /* ===== sm-nav ===== */
-    .sm-nav { position: sticky; top: 0; z-index: 999; background: rgba(11,12,16,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .sm-nav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,236,0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
     .sm-nav-inner { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
     .sm-logo { font-size: 20px; font-weight: 700; color: var(--text-primary); text-decoration: none; letter-spacing: .5px; }
     .sm-toggle { background: none; border: 0; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
@@ -65,10 +68,10 @@
     .sm-open .sm-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .sm-open .sm-bar:nth-child(2) { opacity: 0; }
     .sm-open .sm-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .sm-menu { display: none; position: absolute; top: 100%; right: 16px; width: 300px; max-width: calc(100vw - 24px); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 10px; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+    .sm-menu { display: none; position: absolute; top: 100%; right: 16px; width: 300px; max-width: calc(100vw - 24px); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 10px; box-shadow: 0 16px 48px rgba(26,26,26,0.125); }
     .sm-open .sm-menu { display: block; }
     .sm-menu a { display: block; padding: 10px 14px; border-radius: 8px; color: var(--text-primary); text-decoration: none; font-size: 15px; }
-    .sm-menu a:hover { background: rgba(129,140,248,.12); }
+    .sm-menu a:hover { background: rgba(145,65,240,0.12); }
     .sm-top { font-weight: 600; }
     .sm-sub { margin: 2px 10px 8px 18px; padding-left: 12px; border-left: 2px solid var(--border); }
     .sm-sub a { font-size: 13.5px; color: var(--text-secondary); padding: 7px 12px; }
@@ -77,25 +80,25 @@
     .sm-langbar a { color: var(--text-secondary); text-decoration: none; padding: 2px 4px; border-radius: 6px; }
     @media (max-width: 640px) { .sm-nav-inner { padding: 12px 16px; } .sm-menu { left: 12px; right: 12px; width: auto; } }
     /* ===== hero ===== */
-    .ct-hero { padding: 84px 0 56px; text-align: center; background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99,102,241,.18), transparent); }
-    .ct-label { display: inline-block; font-size: 13px; letter-spacing: 3px; font-weight: 700; color: var(--accent-light); text-transform: uppercase; margin-bottom: 18px; }
+    .ct-hero { padding: 84px 0 56px; text-align: center; background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(145,65,240,0.18), transparent); }
+    .ct-label { display: inline-block; font-size: 13px; letter-spacing: 3px; font-weight: 700; color: #6a1fd4; text-transform: uppercase; margin-bottom: 18px; }
     .ct-hero h1 { font-size: 46px; line-height: 1.25; margin-bottom: 16px; }
     .ct-hero p { max-width: 680px; margin: 0 auto; color: var(--text-secondary); font-size: 17px; }
     /* ===== dual cards ===== */
     .ct-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 26px 0 8px; }
     .ct-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 18px; padding: 34px 36px; display: flex; flex-direction: column; }
-    .ct-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--accent-light); border: 1px solid var(--border-hover); border-radius: 999px; padding: 4px 14px; margin-bottom: 18px; text-transform: uppercase; }
+    .ct-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #6a1fd4; border: 1px solid var(--border-hover); border-radius: 999px; padding: 4px 14px; margin-bottom: 18px; text-transform: uppercase; }
     .ct-card h2 { font-size: 24px; line-height: 1.4; margin-bottom: 12px; }
     .ct-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.85; flex: 1; }
     .ct-card .btn { margin-top: 22px; text-align: center; padding: 13px 24px; border-radius: 11px; text-decoration: none; font-size: 15px; font-weight: 600; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-ghost { border: 1px solid var(--border-hover); color: var(--text-primary); }
-    .btn-ghost:hover { background: rgba(129,140,248,.1); }
+    .btn-ghost:hover { background: rgba(145,65,240,0.1); }
     /* ===== wechat block ===== */
-    .wx-block { margin: 30px 0 10px; text-align: center; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 18px; padding: 52px 32px 46px; background-image: radial-gradient(ellipse 60% 90% at 50% 120%, rgba(99,102,241,.14), transparent); }
-    .wx-label { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2.5px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 20px; }
-    .wx-label .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px rgba(16,185,129,.6); }
+    .wx-block { margin: 30px 0 10px; text-align: center; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 18px; padding: 52px 32px 46px; background-image: radial-gradient(ellipse 60% 90% at 50% 120%, rgba(145,65,240,0.14), transparent); }
+    .wx-label { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2.5px; color: #6a1fd4; text-transform: uppercase; margin-bottom: 20px; }
+    .wx-label .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px rgba(26,26,26,0.072); }
     .wx-number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(34px, 7vw, 58px); font-weight: 700; letter-spacing: 2px; color: var(--text-primary); margin-bottom: 10px; }
     .wx-hint { color: var(--text-secondary); font-size: 14px; margin-bottom: 24px; }
     .wx-copy-btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 12px 34px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s ease, transform .15s ease; }
@@ -105,8 +108,8 @@
     .ct-email { text-align: center; padding: 18px 0 8px; color: var(--text-secondary); font-size: 15px; }
     .ct-email a { color: var(--text-primary); text-decoration: none; border-bottom: 1px dashed var(--border-hover); padding-bottom: 2px; }
     /* ===== footer ===== */
-    .site-footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--text-secondary); font-size: 13.5px; margin-top: 48px; }
-    .site-footer a { color: var(--text-secondary); }
+    .site-footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 26px 0; text-align: center; color: #9ca3af; font-size: 13.5px; margin-top: 48px; }
+    .site-footer a { color: #9ca3af; }
     @media (max-width: 768px) {
       .ct-hero { padding: 56px 0 40px; } .ct-hero h1 { font-size: 34px; }
       .ct-cards { grid-template-columns: 1fr; padding-top: 18px; }
@@ -114,13 +117,21 @@
       .wx-block { padding: 40px 18px 36px; }
       .wrap { padding: 0 16px; }
     }
+    /* ===== 品牌改版（2026-12）：新 logo；导航与页脚向首页看齐 ===== */
+    a.logo-link{display:inline-flex;align-items:center;text-decoration:none}
+    img.logo-img{display:block;height:24px;width:auto}
+    img.logo-img-light{filter:brightness(0) invert(1)}
+    .sm-nav{background:rgba(247,244,236,.93);border-bottom:1px solid rgba(26,26,26,.12)}
+    footer{background:#141414;color:rgba(255,255,255,.62);border-top:0}
+    footer a{color:rgba(255,255,255,.82)}
+    footer a:hover{color:#fff}
   </style>
 
 </head>
 <body>
 <nav class="sm-nav">
   <div class="sm-nav-inner">
-    <a href="/ja/" class="sm-logo">SiliMind</a>
+    <a href="/ja/" class="sm-logo logo-link"><img src="/images/logo-silimind.svg" alt="SiliMind" class="logo-img" width="103" height="24" decoding="async" /></a>
     <div class="sm-langbar"><a href="/contact">中文</a> · <a href="/en/contact">EN</a> · 日本語 · <a href="/ko/contact">한국어</a></div>
     <button class="sm-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="sm-menu"><span class="sm-bar"></span><span class="sm-bar"></span><span class="sm-bar"></span></button>
   </div>

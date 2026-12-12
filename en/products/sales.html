@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Sales Management — SiliMind | All-in-One AI Platform for B2B Marketing &amp; Sales</title>
   <meta name="description" content="A full-funnel CRM from lead to close — unified leads, AI visit notes, opportunity boards, contracts &amp; quotes." />
   <link rel="canonical" href="https://www.silimind.net/en/products/sales" />
@@ -29,48 +32,48 @@
   </script>
   <style>
     :root {
-      --bg-primary: #0a0a0f;
-      --bg-secondary: #12121a;
-      --bg-tertiary: #181824;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-light: #818cf8;
-      --accent-glow: rgba(99,102,241,0.15);
-      --text-primary: #f0f0f5;
-      --text-secondary: rgba(240,240,245,0.6);
-      --text-tertiary: rgba(240,240,245,0.4);
-      --border: rgba(99,102,241,0.08);
-      --border-hover: rgba(99,102,241,0.2);
+      --bg-primary: #f7f4ec;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #ffffff;
+      --accent: #9141f0;
+      --accent-hover: #6a1fd4;
+      --accent-light: #a96bf5;
+      --accent-glow: rgba(145,65,240,0.15);
+      --text-primary: #1a1a1a;
+      --text-secondary: rgba(26,26,26,0.7);
+      --text-tertiary: rgba(26,26,26,0.64);
+      --border: rgba(26,26,26,0.1);
+      --border-hover: rgba(26,26,26,0.1);
       --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Noto Sans KR', sans-serif;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { font-family: var(--font); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; min-height: 100vh; }
-    a { color: var(--accent-light); text-decoration: none; transition: color 0.2s; }
-    a:hover { color: #fff; }
+    a { color: #6a1fd4; text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #1a1a1a; }
     strong { color: var(--text-primary); font-weight: 600; }
 
-    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,15,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 64px; }
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(247,244,236,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 64px; }
     .nav-inner { max-width: 1120px; margin: 0 auto; padding: 0 32px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo { font-size: 20px; font-weight: 700; color: var(--accent-light); text-decoration: none; letter-spacing: 0.5px; }
+    .nav-logo { font-size: 20px; font-weight: 700; color: #6a1fd4; text-decoration: none; letter-spacing: 0.5px; }
     .nav-links { list-style: none; display: flex; gap: 28px; align-items: center; }
     .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text-primary); }
-    .nav-links a.active { color: var(--accent-light); }
+    .nav-links a.active { color: #6a1fd4; }
     .nav-cta { padding: 8px 20px; font-size: 13px; background: var(--accent); color: #fff !important; border-radius: 6px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
-    .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(99,102,241,0.3); }
+    .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,26,26,0.036); }
 
     .page { max-width: 900px; margin: 0 auto; padding: 120px 32px 60px; }
-    .page h1 { font-size: 38px; font-weight: 700; line-height: 1.25; margin-bottom: 16px; background: linear-gradient(135deg, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page h1 { font-size: 38px; font-weight: 700; line-height: 1.25; margin-bottom: 16px; background: linear-gradient(135deg, #9141f0, #9141f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .page-subtitle { font-size: 17px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 48px; max-width: 720px; }
 
     .section { margin-bottom: 48px; }
     .section h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .section h2 + p { font-size: 15px; color: var(--text-secondary); margin-top: 12px; margin-bottom: 24px; line-height: 1.8; }
-    .section h3 { font-size: 18px; font-weight: 700; color: var(--accent-light); margin-bottom: 12px; }
+    .section h3 { font-size: 18px; font-weight: 700; color: #6a1fd4; margin-bottom: 12px; }
 
     .feature-card { border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; background: var(--bg-secondary); }
-    .feature-card h3 { font-size: 17px; font-weight: 700; color: var(--accent-light); margin-bottom: 10px; }
+    .feature-card h3 { font-size: 17px; font-weight: 700; color: #6a1fd4; margin-bottom: 10px; }
     .feature-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.85; }
 
     .detail-list { list-style: none; padding: 0; margin: 12px 0 20px; }
@@ -79,18 +82,18 @@
     .detail-list li::before { content: ''; position: absolute; left: 0; top: 16px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
 
     .tab-block { border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; background: var(--bg-secondary); }
-    .tab-block h3 { font-size: 16px; font-weight: 700; color: var(--accent-light); margin-bottom: 8px; }
+    .tab-block h3 { font-size: 16px; font-weight: 700; color: #6a1fd4; margin-bottom: 8px; }
     .tab-block p { font-size: 15px; color: var(--text-secondary); line-height: 1.85; }
 
     .cta-section { background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)); border: 1px solid var(--border-hover); border-radius: 16px; padding: 48px; text-align: center; margin-bottom: 48px; }
     .cta-section h2 { font-size: 24px; font-weight: 700; margin-bottom: 12px; border: none; }
     .cta-section p { font-size: 15px; color: var(--text-secondary); margin-bottom: 28px; }
     .btn-primary { display: inline-block; padding: 14px 32px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; transition: all 0.2s; }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(99,102,241,0.3); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,26,26,0.036); color: #fff; }
 
     .integration-note { font-size: 15px; color: var(--text-secondary); line-height: 2; padding: 32px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-secondary); margin-bottom: 48px; }
 
-    footer { text-align: center; padding: 32px; color: var(--text-tertiary); font-size: 13px; border-top: 1px solid var(--border); }
+    footer { text-align: center; padding: 32px; color: rgba(240,240,245,.62); font-size: 13px; border-top: 1px solid rgba(145,65,240,0.08); }
 
     @media (max-width: 768px) {
       .nav-links { display: none; }
@@ -102,7 +105,7 @@
     }
   
     /* ===== sm-nav: coffee-style hamburger ===== */
-    .sm-nav { position: sticky; top: 0; z-index: 999; background: rgba(11,12,16,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border, rgba(255,255,255,.08)); }
+    .sm-nav { position: sticky; top: 0; z-index: 999; background: rgba(247,244,236,0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border, rgba(255,255,255,.08)); }
     .sm-nav-inner { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
     .sm-logo { font-size: 20px; font-weight: 700; color: var(--text-primary, #f3f4f6); text-decoration: none; letter-spacing: .5px; }
     .sm-toggle { background: none; border: 0; cursor: pointer; padding: 10px; display: flex; flex-direction: column; gap: 5px; }
@@ -110,10 +113,10 @@
     .sm-open .sm-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .sm-open .sm-bar:nth-child(2) { opacity: 0; }
     .sm-open .sm-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .sm-menu { display: none; position: absolute; top: 100%; right: 16px; width: 300px; max-width: calc(100vw - 24px); background: var(--bg-secondary, #14151b); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 14px; padding: 10px; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+    .sm-menu { display: none; position: absolute; top: 100%; right: 16px; width: 300px; max-width: calc(100vw - 24px); background: var(--bg-secondary, #14151b); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 14px; padding: 10px; box-shadow: 0 16px 48px rgba(26,26,26,0.125); }
     .sm-open .sm-menu { display: block; }
     .sm-menu a { display: block; padding: 10px 14px; border-radius: 8px; color: var(--text-primary, #f3f4f6); text-decoration: none; font-size: 15px; }
-    .sm-menu a:hover { background: rgba(129,140,248,.12); }
+    .sm-menu a:hover { background: rgba(145,65,240,0.12); }
     .sm-top { font-weight: 600; }
     .sm-sub { margin: 2px 10px 8px 18px; padding-left: 12px; border-left: 2px solid var(--border, rgba(255,255,255,.08)); }
     .sm-sub a { font-size: 13.5px; color: var(--text-secondary, #9ca3af); padding: 7px 12px; }
@@ -121,8 +124,16 @@
     .sm-cta:hover { background: var(--accent-hover, #4f46e5) !important; }
     .sm-langbar { margin-left: auto; margin-right: 10px; font-size: 12.5px; color: var(--text-secondary, #9ca3af); white-space: nowrap; }
     .sm-langbar a { color: var(--text-secondary, #9ca3af); text-decoration: none; padding: 2px 4px; border-radius: 6px; }
-    .sm-langbar a:hover { color: var(--text-primary, #f3f4f6); background: rgba(129,140,248,.12); }
+    .sm-langbar a:hover { color: var(--text-primary, #f3f4f6); background: rgba(145,65,240,0.12); }
     @media (max-width: 640px) { .sm-nav-inner { padding: 12px 16px; } .sm-menu { left: 12px; right: 12px; width: auto; } }
+    /* ===== 品牌改版（2026-12）：新 logo；导航与页脚向首页看齐 ===== */
+    a.logo-link{display:inline-flex;align-items:center;text-decoration:none}
+    img.logo-img{display:block;height:24px;width:auto}
+    img.logo-img-light{filter:brightness(0) invert(1)}
+    .sm-nav{background:rgba(247,244,236,.93);border-bottom:1px solid rgba(26,26,26,.12)}
+    footer{background:#141414;color:rgba(255,255,255,.62);border-top:0}
+    footer a{color:rgba(255,255,255,.82)}
+    footer a:hover{color:#fff}
   </style>
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
@@ -161,7 +172,7 @@
 <body>
   <nav class="sm-nav">
   <div class="sm-nav-inner">
-    <a href="/en/" class="sm-logo">SiliMind</a>
+    <a href="/en/" class="sm-logo logo-link"><img src="/images/logo-silimind.svg" alt="SiliMind" class="logo-img" width="103" height="24" decoding="async" /></a>
     <div class="sm-langbar"><a href="/">中文</a> · EN · <a href="/ja/">日本語</a> · <a href="/ko/">한국어</a></div>
     <button class="sm-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sm-menu"><span class="sm-bar"></span><span class="sm-bar"></span><span class="sm-bar"></span></button>
   </div>
