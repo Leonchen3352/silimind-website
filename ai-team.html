@@ -490,6 +490,35 @@
     footer{background:#141414;color:rgba(255,255,255,.62);border-top:0}
     footer a{color:rgba(255,255,255,.82)}
     footer a:hover{color:#fff}
+
+    /* 老板 2026-12-12：「思理和四大高手」排成一排，以中文首页为准（AI 伙伴页同样处理） */
+    .ai-partners .leader-card .sk{color:#1a1a1a;font-weight:600;border-color:transparent;background:#fcda21}
+    .ai-partners .m-sk{border-color:rgba(111,203,239,.55);background:rgba(111,203,239,.18)}
+    @media (min-width:1081px){
+      .ai-partners .two-col{max-width:1440px;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 14px;align-items:stretch}
+      .ai-partners .col-left{display:contents}
+      .ai-partners .sec-head{grid-column:1 / -1}
+      .ai-partners .leader-card{grid-column:1;grid-row:2;display:flex;flex-direction:column;margin-bottom:0;height:auto;border-radius:12px}
+      .ai-partners .leader-card .portrait-slot{aspect-ratio:1/1;max-height:none;border-right:0;border-bottom:1px solid rgba(26,26,26,0.18)}
+      .ai-partners .leader-card .portrait-slot .portrait-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .ai-partners .leader-info{padding:11px 12px 12px;flex:1;justify-content:flex-start}
+      .ai-partners .alias-row{flex-direction:column;align-items:flex-start;gap:2px;flex-wrap:nowrap}
+      .ai-partners .leader-card .alias{font-size:17px;letter-spacing:1.2px;line-height:1.25}
+      .ai-partners .leader-card .alias-title{font-size:10px;letter-spacing:1.2px}
+      .ai-partners .leader-card .realname{margin:4px 0 9px;font-size:9px;line-height:1.5}
+      .ai-partners .leader-card .hr{margin:0 0 6px}
+      .ai-partners .leader-card .opening{font-size:9.5px;line-height:1.7;-webkit-line-clamp:3;margin-bottom:8px}
+      .ai-partners .leader-card .skill-label{display:none}
+      .ai-partners .leader-card .skills{gap:4px;margin-bottom:8px}
+      .ai-partners .leader-card .closing{margin-top:auto;letter-spacing:.6px}
+      .ai-partners .masters{display:contents}
+      .ai-partners .col-right{grid-column:1 / -1;grid-row:3;position:static;margin-top:14px}
+      .ai-partners .pos-inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px 48px;align-items:center;padding:28px 32px}
+      .ai-partners .pos-div{display:none}
+      .ai-partners .stats{grid-column:2;grid-row:1 / span 5;flex-direction:row;flex-wrap:wrap;gap:12px;margin-bottom:0}
+      .ai-partners .stat{flex:1 1 calc(50% - 6px);min-width:0}
+      .ai-partners .counter{grid-column:1 / -1;grid-row:4}
+    }
   </style>
   </style>
 </head>
