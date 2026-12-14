@@ -458,7 +458,175 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
-      <url>
+        <url>
+    <loc>https://www.silimind.net/blog/unwritten-rules-guarding</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/unwritten-rules-guarding</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/unwritten-rules-guarding</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/unwritten-rules-guarding</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/ai-edits-legacy-systems</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/ai-edits-legacy-systems</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/ai-edits-legacy-systems</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/ai-edits-legacy-systems</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/four-days-unsaid</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/four-days-unsaid</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/four-days-unsaid</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/four-days-unsaid</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/who-calls-the-renewal</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/who-calls-the-renewal</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/who-calls-the-renewal</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/who-calls-the-renewal</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/privilege-boundary-by-design</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/privilege-boundary-by-design</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/privilege-boundary-by-design</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/privilege-boundary-by-design</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/falsifiable-feature-test</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/falsifiable-feature-test</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/falsifiable-feature-test</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/falsifiable-feature-test</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/same-customer-three-times</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/same-customer-three-times</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/same-customer-three-times</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/same-customer-three-times</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+<url>
     <loc>https://www.silimind.net/blog/confirm-before-write-preview-card</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>

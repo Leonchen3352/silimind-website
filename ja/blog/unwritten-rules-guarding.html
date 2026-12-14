@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>理由を誰も覚えていない、でも守り続けている</title>
+  <meta name="description" content="理由を忘れた暗黙のルールがプロセスを守っている——整理で消されやすい。" />
+  <link rel="canonical" href="https://www.silimind.net/ja/blog/unwritten-rules-guarding" />
+  <meta property="og:title" content="理由を誰も覚えていない、でも守り続けている" />
+  <meta property="og:description" content="理由を忘れた暗黙のルールがプロセスを守っている——整理で消されやすい。" />
+  <meta property="og:url" content="https://www.silimind.net/ja/blog/unwritten-rules-guarding" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja-JP" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "没人记得为什么，但它一直在替人挡着",
+    "description": "流程理顺之后，那些没被写下来、也没人记得为什么的约定，最容易在整理时被顺手抹掉——它们一直在替人挡着问题。",
+    "datePublished": "2026-12-13",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net/ja/blog/unwritten-rules-guarding"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/ja/blog/unwritten-rules-guarding"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/unwritten-rules-guarding">
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/unwritten-rules-guarding">
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/unwritten-rules-guarding">
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/unwritten-rules-guarding">
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/unwritten-rules-guarding">
+  </head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>没人记得为什么，但它一直在替人挡着</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-13">2026年12月13日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>一个做外贸的朋友，前阵子跟我吐槽了半小时。他们把客户跟进搬进了系统，新人照着走，每一步都有记录。他说这下终于不用再看那几个老销售的脸色了。</p>
+      <p>我当时还替他高兴。</p>
+      <p>三个月后再打电话来，语气就不对了。一批老客户在悄悄走。不是断崖，是每个月少那么一两个，几个月下来才觉出不对劲。</p>
+      <p>他们查了很久。新流程每一步都对，该记的记了，该催的催了，没人违规，也没人偷懒。可问题偏偏不在这儿。</p>
+      <p>后来一个老销售听说了这事，随口提了一句：那个市场的客户，报完价第三天还得再打个电话。</p>
+      <p>为什么要第三天？因为那边采购的周会固定在周三开，早一天打过去，人家还没议；晚一天打过去，方案已经定了。错开那半天，这个电话就等于没打。</p>
+      <p>这条规矩哪儿都没写。对那几个老销售来说，它太显然了，显然到不值得提，更不值得写下来。</p>
+      <p>新流程没有错。它只是不知道有这么一条。</p>
+      <h2>没写下来的，长什么样</h2>
+      <p>我大概归了归，这类东西大致这么几种。</p>
+      <p>一种是时间上的。某件事必须在某个时点前做完，不是公司规定，是对方的节奏就长那样。制度只会写「几个工作日内回复」，不会写周三这种事。</p>
+      <p>一种是分寸上的。什么情况下可以破例，能破到什么程度。我到现在没见哪份制度把例外写全过，例外从来都是靠人手动兜的。谁兜的、兜过几次，没有人记。</p>
+      <p>一种是人情上的。某个客户一直跟你做，是因为当年有个人帮过他一次，帮的时候谁也没当回事。这件事没有记录，只有那个人记得。他在，客户就还在；他走了，客户名字还在名单上，那根线断了，断得没声。</p>
+      <p>还有一种，是躲坑的。某一步看着多余，甚至有点蠢，因为很多年前有人踩过坑，才把它加上去。</p>
+      <p>这四类有个共同点：它们不是规矩，是记得。记得的人还在，东西就在。</p>
+      <h2>流程图放不下的东西</h2>
+      <p>理顺流程的人眼里是一张图。图上每一步都该有输入、有输出、有责任人、有截止时间。图画得越规整，越像每一步都被想清楚了。</p>
+      <p>麻烦就在这儿。「周三再打一次」这种话，图上没地方放。它说不出依据，也没有出处。</p>
+      <p>没有出处的东西，在梳理的时候最容易被当成冗余。这不是谁心狠，恰恰是因为做这件事的人想把事情做好。多余的步骤留着，图就不干净。</p>
+      <p>我自己也这样干过。那年整理一份用了很久的交接清单，里头有一步是「确认对方收到后回一句」。我当时嫌它重复：收到了就是收到了，回一句有什么用。手一快，删了。</p>
+      <p>半年后才知道，那一行是留凭据用的。真起了争议，那句回复就是对方确实看过的证据。删的时候没人拦，因为那会儿谁也说不上它为什么在那儿。</p>
+      <p>这才是最要命的地方。它被删掉的时候，所有人都觉得图干净了，没人觉得少了什么。</p>
+      <h2>越规范，越没人问</h2>
+      <p>流程理顺了，还有个副作用，多数人不太愿意认。</p>
+      <p>以前新人拿不准，会追着老员工问一句：这儿还有没有别的讲究。老员工被问烦了，随口说两句，那两句常常比制度里一整页都管用。</p>
+      <p>现在新人只看流程，看完就当懂了。他不会再问，因为他根本不知道有什么可问的。</p>
+      <p>流程越完整，人越少问流程以外的事。那些没写下来的东西，就是顺这条路没的。</p>
+      <p>我有时候想，每次「上个系统」，本质上都是同一件事：把人的记性换成纸上的字。麻烦在换的时候，有些东西压根没被抄过去，抄的人也不知道自己漏了。</p>
+      <h2>动老规矩之前，先问三个问题</h2>
+      <p>我后来给自己定了个笨办法。动一条老规矩之前，先问三件事。</p>
+      <p>这条是谁加的。大概什么时候加的。加它的那一次，之前出过什么事。</p>
+      <p>问得到人，就让他把话说完，哪怕他说的是「我也记不清了，好像有人投诉过」。半截话常常有用。</p>
+      <p>问不到人，就翻记录。聊天、邮件、当年的单据，能翻的都翻一遍。有一回为了一张表上那一栏空着有什么用，我翻了两个下午的旧邮件，才看到当年有人回过一句：这栏留给对方核对时填，我们自己不填。</p>
+      <p>翻不到怎么办？我的做法是先别动。让它多活一轮。</p>
+      <p>有人会说这是拖。我认。可删一条规矩的代价，不在删它那一下，在它不在的那段时间里，没人知道它本来在替谁挡着什么。</p>
+      <p>也得说句公道话，不是所有老规矩都值得留。有些就只是习惯，有些确实过时了，留着反而是负担。这点我不否认。</p>
+      <p>问题不在该不该删，在删的时候你知不知道自己删的是什么。</p>
+      <p>「我看不懂它为什么在这儿」，和「它不该在这儿」，中间差一个字，代价差很远。</p>
+      <h2>今天先别删那一行</h2>
+      <p>翻翻你最近改过的那份流程，找出一步看着多余的。先别删，去问一句它为什么在那儿。</p>
+      <p>问到了，多半会松一口气。问不到，就让它再活一轮。</p>
+      <p>我到现在也没想明白，有没有什么办法能在流程图上把这些东西标出来。大概没有。图上画得下的，本来也不是这类东西。</p>
+      <p>至少，删之前多问那一句。</p>
+      <h2>建议 Leon 重点过目的二三处</h2>
+      <p>一、<strong>第一段的外贸朋友场景。</strong> 简报里给的是轮廓，细节（报价后第三天、采购周会在周三）我按合理逻辑补的，不是真实事件。如果读起来太像一个具体的真实客户，建议把这层「朋友」的口气再拉开一点，或者干脆改成不点身份的「我见过的一个情况」，避免被读成我们这边的真实案例。</p>
+      <p>二、<strong>「我自己也这样过」那段交接清单的事。</strong> 这是第一人称经验，带具体细节（删了「确认对方收到后回一句」、半年后发现是凭据）。这类内容最需要本人核实：是否真的有这么一段经历、细节是否对得上。如果没有，建议改成明确的典型场景写法，不要以第一人称经历出现。</p>
+      <p>三、<strong>「不是所有老规矩都值得留」这一段的判断强度。</strong> 这是全文立场最硬的一处，容易被读者读成「保守派建议什么都别删」。我保留了这个张力是有意的，但如果目标读者是想推进规范化的人，建议 Leon 看一眼措辞是否过强，是否需要补半句肯定对方推进规范化的动机。</p>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>When AI Edits Legacy Systems: Trust, Evidence, and Reading Paths</title>
+  <meta name="description" content="Letting AI touch a legacy system: what breaks elsewhere while you edit one place — and the evidence chain that makes it safe." />
+  <link rel="canonical" href="https://www.silimind.net/en/blog/ai-edits-legacy-systems" />
+  <meta property="og:title" content="When AI Edits Legacy Systems: Trust, Evidence, and Reading Paths" />
+  <meta property="og:description" content="Letting AI touch a legacy system: what breaks elsewhere while you edit one place — and the evidence chain that makes it safe." />
+  <meta property="og:url" content="https://www.silimind.net/en/blog/ai-edits-legacy-systems" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en-US" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "改的是一个地方，坏的是另一个地方：AI 写代码以后，凭什么敢让它动你的老系统",
+    "description": "AI 改代码最危险的不是改错，是改对一个地方、弄坏另一个地方：凭什么敢让它动老系统？靠的是改前后的证据链与读路径盘点。",
+    "datePublished": "2026-12-12",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net/en/blog/ai-edits-legacy-systems"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/en/blog/ai-edits-legacy-systems"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/ai-edits-legacy-systems">
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/ai-edits-legacy-systems">
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/ai-edits-legacy-systems">
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/ai-edits-legacy-systems">
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/ai-edits-legacy-systems">
+  </head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>改的是一个地方，坏的是另一个地方：AI 写代码以后，凭什么敢让它动你的老系统</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-12">2026年12月12日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>那天收工前，我把手上的改动一口气交了出去。编译是绿的，测试也静悄悄地绿。关电脑前我跟自己说了一句，今天这批都挺简单。</p>
+      <p>第二天早上，另一个人把改动装进真正的环境复测。他走到一条我根本没碰过的路径上，按下那个按钮，页面上跳出来一串服务器错误。</p>
+      <p>我第一反应是，这跟我有什么关系。</p>
+      <p>后来查出来，关系很大。</p>
+      <p>那几行是我顺手删的，删的时候顺带把一批挂在别人家的记录也清掉了。理由很实在：留着，那些删除动作就会被拦下来，回头还得一个个手动去清那些挂在别的表上的记录。那会儿我脑子里只想着一件事，让它顺顺当当地删完。</p>
+      <p>那条路径上的功能，一直靠那条线接着它的数据。它不在任何清单里，也从来没出现在测试里。</p>
+      <p>修法是后来才想清楚的：那批关联不该一刀切。该跟着一起走的，跟着走；该只断开、把记录留在原地的，就只断开。</p>
+      <p>删掉一行，和这一行影响多大，是两件事。前者是工作量，后者是风险。</p>
+      <h2>快的是手，慢下来的是判断</h2>
+      <p>以前一天改几处，每一处我都亲手写过、亲眼测过。改动周围那一圈，我也顺手瞟过一眼。倒不是因为我谨慎，只是那时候我就坐在那儿。</p>
+      <p>后来有一天我数了一下，那天改了近百处。一整天，没有一处是为了加一个新页面。全是修、补、挪、删。到下午，我自己都记不清上午动过哪几处。</p>
+      <p>写代码的速度变快了，判断的速度没跟上。出事的从来不在快的那一头，在没跟上那一头。</p>
+      <p>那天数出来的数字越大，我看得越糊。改到几十处以后，「这一处会不会牵连别的」这个问题，人已经懒得问了。不是不懂，是太累。只能跳过去，跳的时候心里清楚自己在跳。</p>
+      <h2>它不会写错，它只会不知道</h2>
+      <p>写代码的帮手补全的时候，知道这一处怎么写才不报错。它不知道这一年里，还有谁在暗处悄悄喊着同一个名字。</p>
+      <p>「不知道」比「写错」难修。写错有报错，会亮红灯；不知道不出声，一路绿灯。</p>
+      <p>我自己也这样干过一回。删掉了一个我以为「根本没人再喊」的名字，编译过，测试也过，第二天一个老功能点开就是空白。那个功能从来没进过测试，因为它太老了，老到大家都默认不用管。</p>
+      <p>有牵连的地方，我大概归成四类。肯定不全，但够人动手前多停一下：</p>
+      <table><thead><tr><th>哪一类</th><th>它长什么样</th><th>为什么不会当场响</th></tr></thead><tbody><tr><td>被别处悄悄依赖的东西</td><td>一个名字、一段关系、一个约定俗成的默认值</td><td>不在任何清单上，只躺在别人的代码里</td></tr><tr><td>数据之间的连线</td><td>改一处结构，删一条关联</td><td>坏的是某条你想不到的业务路径</td></tr><tr><td>一套系统装着几家的数据</td><td>同一套代码同时服务好几家</td><td>风险不是改错一个格子，是某个查询突然看见了别人家的行</td></tr><tr><td>老代码里的「本来就是这样」</td><td>没人记得原因的那几行</td><td>它一直在替某个老客户挡着某种怪数据</td></tr></tbody></table>
+      <p>这四类有一个共同点：不会在你改的那一刻响，会在别人用的时候响。</p>
+      <h2>敢动之前，要能说清三个数</h2>
+      <p>后来我给自己立了个挺笨的规矩。动手前，先试着说出三句话。</p>
+      <p>第一句，这一轮动了几个地方。不是为了写周报，是为了知道自己该看多少地方。</p>
+      <p>第二句，除了想改的那个目标，还牵动了哪儿。最好能列出来，列不出来就说明我还没看明白。</p>
+      <p>第三句，被牵动的那几处，有没有人先踩过一遍。</p>
+      <p>三句都说不清，那次改动就先别发。说得清，才轮得到谈快。</p>
+      <p>有一次我以为自己说得清。第二句写得挺果断，写完还觉着利索。后来那份清单还是漏了第三行。漏得也不复杂：我查的是「还有人写这个名字吗」，没查「还有谁在读它」。两个问题听着差不多，翻出来的东西差很远。</p>
+      <h2>让机器去数「还有谁在用」</h2>
+      <p>这动作不新，也不高级。就是去老代码里翻一遍，谁还喊过这个名字，谁还在用这条连线，哪条路还挂着它。</p>
+      <p>以前这件事靠有经验的工程师记着。后来改动量大到人记不住，就让机器先数一遍，再让人看数出来的结果可不可疑。</p>
+      <p>一个人判断得了一处值不值得动。几百处的牵连，他判断不了。那是机器的活。</p>
+      <p>有条底线我一直提醒自己：没报错，不能算证据。最难防的那种改动跑起来一点声儿都没有。页面不慢，日志干净，测试还绿着。它就在那儿等着，等别人来点那个按钮。</p>
+      <h2>今天能先做的一件小事</h2>
+      <p>挑出你最近一次觉得「这事很简单」的改动。就那一次。</p>
+      <p>写下三行。</p>
+      <p>第一行，它动了哪几个地方。</p>
+      <p>第二行，这几个地方之外，还有谁在依赖它。</p>
+      <p>第三行，那几处有没有人踩过一遍。</p>
+      <p>三行都写得出来，你就知道自己凭什么敢。写不出来的那行，就是你下回动手前该多站一会儿的地方。</p>
+      <p>这习惯不解决所有问题。它只是把「不知道」换成「知道了那么一点」。</p>
+      <p>有件事我到现在也没完全想明白。有些老代码为什么偏要那么写。删掉它不报错，可它也许正替某个老客户挡着一种谁都没见过的情况。那种墙，拆的时候一点声音都没有。</p>
+      <p>以前怕自己写错，现在怕自己不知道。说实话，写下这句还是有点别扭，到今天我也不太敢说自己已经不怕了。</p>
+      <h2>建议 Leon 重点过目的 2-3 处</h2>
+      <ol><li><strong>「那天删掉的几行里，有一条是顺手把一批挂在别人家的记录也一起清掉了」到「修法后来才想清楚」这一段</strong>。这是全篇离真实改动最近的地方。日期、表名、模块名都去掉了，但「统一清掉关联、事后按情况分开处理」这个动作轮廓还在。请确认这个抽象程度可以对外，还是要再压成一句「有一次我给一处关联做了统一处理」。另外这段里「挂着的东西」和上面的「连线」是两套比喻，读起来略乱，也请他定一个统一说法。</li></ol>
+      <ol><li><strong>「后来有一天我数了一下，那天改了近百处」以及「改到几十处以后」这两句</strong>。这两句叙述量级，不是业绩，但连在一起读，别人可能会当成对交付节奏的暗示，甚至反推团队规模和工作方式。请确认这个量级可以对外提，还是要改成「比平时多出几十倍」这类更模糊的说法。</li></ol>
+      <ol><li><strong>「有一次我自以为说得清……没查『还有谁在读它』」这段第一人称</strong>。它写的是常见的自查失误，不指向任何客户，但属于典型的拼合经历，不是某一晚的真实记录。如果希望第一人称全部对应真实发生过的事，这一段需要替换或改写；如果保留，建议把「第二天证明」改成「后来证明」，避免被当成某次具体事件的记实。</li></ol>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>

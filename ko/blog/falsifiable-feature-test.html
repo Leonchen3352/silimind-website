@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>반증 가능성: 출시 전에 기능을 판단하는 방법</title>
+  <meta name="description" content="출시 전에 실제로 작동하는지 검증하려면 주장을 반증 가능하게 만드는 것부터 시작하세요." />
+  <link rel="canonical" href="https://www.silimind.net/ko/blog/falsifiable-feature-test" />
+  <meta property="og:title" content="반증 가능성: 출시 전에 기능을 판단하는 방법" />
+  <meta property="og:description" content="출시 전에 실제로 작동하는지 검증하려면 주장을 반증 가능하게 만드는 것부터 시작하세요." />
+  <meta property="og:url" content="https://www.silimind.net/ko/blog/falsifiable-feature-test" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko-KR" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "一个功能能不能被证伪：上线之前我到底怎么判断它好不好用",
+    "description": "功能好不好用，上线前能不能判断？关键是把「好用」变成可证伪的问题：先定验收标准，再设计能推翻它的用法，最后诚实记录结果。",
+    "datePublished": "2026-12-08",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net/ko/blog/falsifiable-feature-test"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/ko/blog/falsifiable-feature-test"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/falsifiable-feature-test">
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/falsifiable-feature-test">
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/falsifiable-feature-test">
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/falsifiable-feature-test">
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/falsifiable-feature-test">
+  </head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>一个功能能不能被证伪：上线之前我到底怎么判断它好不好用</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-08">2026年12月8日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>老板把一套带 AI 助手的系统交给 IT 负责人验收。供应商演示了一个钟头，问什么接什么，样样顺手。演示一散，负责人自己坐下来，把刚才看过的功能挨个又问了一遍。半小时后他停住了：同一件事，他换了四种说法，前三种都答得不错，第四种答错了，而且答得理直气壮，一句多余的解释都没有。他那一刻才想明白：演示和验收，问的根本不是同一类问题。</p>
+      <p>（这是一个拼起来的典型场景，取自多个团队的共性情况，不是某一家实录。）</p>
+      <p>打那以后我给自己立了条规矩：判断一个 AI 功能好不好用，别盯着它答得出来的题，专看它答错的时候，人能一眼看出来。这句话换个说法，就是标题里那个词：可证伪。你得能设计出这样的问题，它答错了你会知道；如果一个功能怎么问都「看起来挺好」，那不是它没有边界，是你的问法还没摸到边界。</p>
+      <h2>「答得出来」是最没有分辨力的标准</h2>
+      <p>演示为什么总是好看的？题是出题人自己出的。对方挑的都是最有把握的问法，问的人顺着它的路数问，它自然题题接得住。可你的用户不按路数问。加个「请问」，三件事并成一句说，张口就是「上个月」「前一阵」这种说不准的时间。演示和真实使用之间隔着的，就是这些没人排练过的说法。</p>
+      <p>我自己验收的时候干过一件事：拿同一个问题换了三种说法去问。照着说明书的问法问一遍，答得最顺；前面加个「请问」再问，它开始东拉西扯；把客套话全删掉只留几个词，反而又稳了。说实话，这个结果让我愣了几秒。它接住的不是问题的意思，是那句话的形状。一个只听得懂标准问法的助手，只适合被演示，不适合被使用，因为真实用户从来不用标准问法。</p>
+      <p>还有一回，我问一套系统能不能做某件事，它干脆地说不能，文档里却白纸黑字写着能。不死心，换了个说法再问，答案还是不能。「你能做什么」是最容易答错、也最不该答错的问题，它直接决定别人买不买。凭印象回答能力问题，错得悄无声息，而用户不会给第二次机会。</p>
+      <h2>四类专门把系统问倒的问题</h2>
+      <p>这些年被问倒的经验攒下来，归成四类。它们不是刁难，每一类都在替用户问那些迟早会被问到的问题。</p>
+      <table><thead><tr><th>问法</th><th>怎么问</th><th>问倒时暴露什么</th></tr></thead><tbody><tr><td>换个说法</td><td>同一件事用三四种措辞轮着问</td><td>它匹配的是措辞，不是意思</td></tr><tr><td>去掉标准句式</td><td>加上「请问」，或者把客套话全删掉</td><td>只听得懂标准问法，只适合演示</td></tr><tr><td>加复合条件</td><td>时间、范围、归属一口气问全</td><td>查数的口径会塌，时间最容易错</td></tr><tr><td>问它没有的东西</td><td>问它做不到的能力、不存在的数据</td><td>会不会编，空结果怎么交代</td></tr></tbody></table>
+      <p>问倒的那一刻别急着失望，那往往是最有信息量的一刻。暴露出来的毛病很具体：换个问法就乱，说明它认的是字面不是意思；一句话里满地都是的词，还会把要紧的那一个压住。你问「这家客户上次为什么没签」，它抓着「客户」「公司」这种到处都有的词，答得头头是道，就是不沾要害，给你一段正确的废话。</p>
+      <p>时间类的题单拎出来说。凡是沾时间的，拿「今天」当锚点再问一遍。问「最近七天」，答案里要能看见它把哪几个日子当成了「最近」；问上个月的数，得跟日历对得上。看不见日期的答案等于没答，它可能算的是另一段时间，语气还特别笃定。我在这里栽过不止一回，同一段话问出来的数，差的就是前后几天，账因此对不上。</p>
+      <p>比时间更能看出诚实的，是空结果。检索不到的时候它说什么，比查到的时候更重要。「没找到」是最没用的三个字，它没说找的是哪个范围、按什么条件、是不是你想问的那个意思。像样的回应是把条件摊开：按这个时间、这个范围找过了，没有，要不要换个问法。空结果带着上下文，人才知道该往哪边改自己的问法。只丢三个字，人记住的就只剩一句这系统不行。</p>
+      <h2>别拿分数当验收结论</h2>
+      <p>有人会想，能不能出一套打分的题，上线前统一测一遍，过某条线就算数。我的看法是，分数可以留着参考，不能当结论。题库是出题人出的，环境是布置过的。一个功能完全可能在题面上九十分，到真实用户嘴里不及格，因为用户会问出题人想不到的说法。分数刷得出来，反例刷不掉：找到一个问题把它问倒了，记下来，这个问题就是真的，谁也抹不掉。验收的动作不是打分，是找反例。找得到，说明边界摸到了；找不到，说明问得还不够狠。</p>
+      <h2>上线之后，留一本「被问倒的问题本」</h2>
+      <p>别指望上线前把题问完。用户的想象力永远比测试清单大，真实的坑是用户问出来的，不是测试测出来的。管长期质量的，是一本「被问倒的问题本」：记下谁问的、它怎么答错的、对的答案该是什么。每月翻一遍，跟上个月比，多拦住一类就是进步。这本册子记满三个月，会长成最适合你这家公司的题库，这是任何通用题库都给不了的东西。</p>
+      <h2>今天就能做的一件事</h2>
+      <p>列二十个问题，四类各五条：换个说法、去掉标准句式、加复合条件、问它没有的。上线前自己坐着问一遍，问倒几个就在边上记几个。沾时间的，每条都拿「今天」当锚点再问一遍；答案查不到的，盯着它怎么交代空手而归。</p>
+      <p>问不倒是好事，说明它在你手里站得住。问倒了是省钱：这些问题上线前暴露，成本是一个下午；留给用户发现，成本是一句「这东西不行」。</p>
+      <h2>建议 Leon 重点过目的 2-3 处</h2>
+      <ol><li>开场 IT 负责人的场景是拼的典型场景（文中已括注），若 Leon 见过真实的「第四种问法问倒系统」的瞬间，可替换成实录，说服力更强。</li><li>「我自己验收的时候」三种说法的实验，和「问它能不能做某件事它说不能」一段，来自内部测试的真实经历，已脱敏泛化；请 Leon 把关对外讲这些毛病的分寸，避免读者读成在说自家产品。</li><li>「别拿分数当验收结论」是全文最硬的判断，直接否定按打分表定验收的常见做法；若销售侧正有客户用打分表评估产品，这句要不要软化，请 Leon 定性。</li></ol>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>
