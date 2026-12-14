@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<title>SiliMind 思理智能 | 把销售部和市场部装进同一个数字平台</title>
+<meta name="description" content="SiliMind 思理智能把销售部和市场部装进同一个数字平台：销售有助手，市场有团队，老板决策看得清。36 名数字员工协同覆盖获客、成交与复购。" />
+<link rel="canonical" href="https://www.silimind.net/" />
+<meta property="og:title" content="SiliMind 思理智能 | 把销售部和市场部装进同一个数字平台" />
+<meta property="og:description" content="AI 贯穿获客→成交→复购全链路，内容营销与 CRM 首次真正打通。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SiliMind" />
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RJ7HH4824R');
+</script>
+<style>
+:root{
+  --paper:#F2EEE4; --paper2:#EAE4D7; --ink:#16181A; --graphite:#5C5E5C;
+  --rule:#C9C2B2; --seal:#B23A2B;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+  --body:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;
+  --display:'Songti SC','STSong','Noto Serif SC','SimSun',serif;
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.8}
+a{color:inherit}
+button{font-family:var(--body)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.field{font-size:12px;letter-spacing:.1em;color:var(--graphite)}
+.btn-ink{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;padding:12px 30px;border:1px solid var(--ink)}
+.btn-ink:hover{background:#2a2d30}
+.btn-line{display:inline-block;background:transparent;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 30px;border:1px solid var(--ink)}
+.btn-line:hover{background:var(--paper2)}
+h1,h2,.num{font-family:var(--display);font-weight:600;letter-spacing:-0.03em;line-height:1.06}
+h2{font-size:30px}
+/* 页眉：单据表头 */
+.hd{border-bottom:2px solid var(--ink)}
+.hd-in{max-width:var(--maxw);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.hd-logo{font-family:var(--mono);font-weight:700;font-size:16px;letter-spacing:.14em;text-decoration:none}
+.hd-links{display:flex;gap:22px;list-style:none;margin-left:auto;flex-wrap:wrap}
+.hd-links a{color:var(--ink);text-decoration:none;font-size:14px}
+.hd-links a:hover{text-decoration:underline}
+.hd-cta{border:1px solid var(--ink);padding:8px 18px;text-decoration:none;font-size:14px}
+.hd-cta:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:960px){.hd-links{display:none}}
+/* ===== Hero + 用工登记表 ===== */
+.hero{padding:64px 0 72px;border-bottom:1px solid var(--rule)}
+.hero-grid{max-width:var(--maxw);margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.hero-left .field{margin-bottom:14px}
+.hero-left h1{font-size:42px;margin-bottom:18px}
+.hero-left .slogan{font-size:17px;color:var(--graphite);margin-bottom:24px}
+.hero-left .btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+/* 用工登记表 */
+.reg{background:#FBF9F3;border:1.5px solid var(--ink);position:relative;padding:26px 26px 30px 56px}
+.reg .holes{position:absolute;left:14px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around}
+.reg .holes i{width:14px;height:14px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule)}
+.reg-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--graphite)}
+.reg-head b{display:block;color:var(--ink);font-size:14px;letter-spacing:.1em;margin-top:2px}
+.reg-fields{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:16px;font-size:13.5px}
+.reg-fields .field b{color:var(--ink);font-weight:600}
+.reg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cell{aspect-ratio:1/1;border:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--paper)}
+.cell i{width:6px;height:6px;border-radius:50%;background:var(--rule)}
+.cell .cnum{font-family:var(--mono);font-size:10px;color:var(--graphite)}
+.cell.on-duty i{background:var(--ink)}
+.seg-cap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px;font-size:11.5px;letter-spacing:.08em;color:var(--graphite);text-align:center}
+.reg-seal{position:absolute;right:20px;bottom:18px;width:92px;height:92px;border:2.5px solid var(--seal);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--seal);transform:rotate(-8deg);opacity:.88;pointer-events:none}
+.reg-seal .cn{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.08em;line-height:1.2}
+.reg-seal .en{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;margin-top:4px}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:44px}.reg{padding-left:46px}}
+/* ===== 撕票根活动条 ===== */
+.tickets{border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);background:var(--paper2);position:relative}
+.tickets::before,.tickets::after{content:'';position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--paper);border:1px dashed var(--rule)}
+.tickets::before{left:-8px}.tickets::after{right:-8px}
+.tk-in{max-width:var(--maxw);margin:0 auto;padding:16px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tk-tag{font-size:12px;letter-spacing:.1em;border:1px solid var(--ink);padding:3px 12px}
+.tk-tx{flex:1 1 340px;font-size:14.5px;color:var(--graphite)}
+.tk-tx b{color:var(--ink);font-weight:600}
+.tk-link{color:var(--seal);font-weight:600;font-size:14px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+/* ===== 区块骨架 ===== */
+.sect{padding:64px 0;border-top:1px solid var(--rule)}
+.sect-head{margin-bottom:30px}
+.sect-head .field{margin-bottom:10px}
+.sect-head h2{margin-bottom:6px}
+.sect-head .sub{color:var(--graphite);font-size:16px}
+/* ===== 三模块：字段表 ===== */
+.mods{border-top:2px solid var(--ink)}
+.mod{display:grid;grid-template-columns:1fr 2.6fr;border-bottom:1px solid var(--rule)}
+.mod-l{padding:26px 26px 26px 0;border-right:1px solid var(--rule)}
+.mod-l .field{margin-bottom:10px}
+.mod-l h3{font-size:18px;line-height:1.5}
+.mod-r{padding:26px 0 26px 30px}
+.mod-r p{color:var(--graphite);margin-bottom:14px;font-size:15.5px}
+.mod-feat{list-style:none;display:grid;gap:7px;font-size:14.5px}
+.mod-feat b{font-weight:600}
+.mod-feat li{padding-left:18px;position:relative}
+.mod-feat li::before{content:'·';position:absolute;left:4px;color:var(--seal);font-weight:700}
+.mod-link{display:inline-block;margin-top:14px;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.mod{grid-template-columns:1fr}.mod-l{border-right:0;border-bottom:1px solid var(--rule);padding:22px 0}}
+/* ===== 工作原理：中文序号 ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.step{padding:26px 26px 10px;border-left:1px solid var(--rule)}
+.step:first-child{border-left:0;padding-left:0}
+.step .zh{font-family:var(--display);font-size:44px;color:var(--ink);line-height:1}
+.step .field{display:block;margin:14px 0 10px}
+.step h3{font-size:16.5px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--graphite)}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.step{border-left:0;border-bottom:1px solid var(--rule);padding-left:0}}
+/* ===== 数据说话：账册行 ===== */
+.ledger{border-top:2px solid var(--ink)}
+.led{display:grid;grid-template-columns:150px 1fr auto;gap:28px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--rule)}
+.led .num{font-size:40px}
+.led .num.seal-red{color:var(--seal)}
+.led-label{font-size:15.5px}
+.led-note{font-family:var(--mono);font-size:11.5px;color:var(--graphite)}
+@media (max-width:768px){.led{grid-template-columns:110px 1fr}.led-note{grid-column:2}}
+/* ===== 角色档案 ===== */
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink)}
+.profile{padding:24px;border-right:1px solid var(--rule)}
+.profile:last-child{border-right:0}
+.profile .field{display:block;margin-bottom:12px}
+.profile h3{font-size:16px;margin-bottom:8px}
+.profile .rdesc{font-size:14px;color:var(--graphite);margin-bottom:12px}
+.profile .story{font-size:13.5px;color:var(--graphite);border-top:1px dashed var(--rule);padding-top:12px}
+@media (max-width:960px){.profiles{grid-template-columns:1fr}.profile{border-right:0;border-bottom:1px solid var(--rule)}}
+/* ===== 安全：条目行 ===== */
+.sec-list{border-top:2px solid var(--ink)}
+.sec-item{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:18px 4px;border-bottom:1px solid var(--rule)}
+.sec-item h3{font-size:15.5px}
+.sec-item p{font-size:14px;color:var(--graphite)}
+@media (max-width:768px){.sec-item{grid-template-columns:1fr;gap:8px}}
+/* ===== FAQ：问/答单据行 ===== */
+.faq-list{border-top:2px solid var(--ink)}
+details.frow{border-bottom:1px solid var(--rule)}
+details.frow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px 1fr 30px;gap:14px;padding:16px 4px;align-items:baseline}
+details.frow summary::-webkit-details-marker{display:none}
+details.frow summary .q{font-size:12px;letter-spacing:.1em;color:var(--graphite)}
+details.frow summary .qt{font-size:16px}
+details.frow summary .tg{color:var(--seal);text-align:right}
+details.frow .fa{padding:0 4px 18px 74px;color:var(--graphite);font-size:15px;max-width:820px}
+/* ===== 价格：报价单 ===== */
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink)}
+.quote-card{padding:28px;border-right:1px solid var(--rule)}
+.quote-card:last-child{border-right:0}
+.quote-card .field{margin-bottom:12px}
+.quote-card h3{font-family:var(--display);font-size:24px;margin-bottom:10px}
+.quote-card p{font-size:14.5px;color:var(--graphite);margin-bottom:18px}
+@media (max-width:768px){.quote{grid-template-columns:1fr}.quote-card{border-right:0;border-bottom:1px solid var(--rule)}}
+/* ===== 收尾 ===== */
+.final{padding:64px 0;border-top:2px solid var(--ink);text-align:center}
+.final h2{font-size:30px;margin-bottom:8px}
+.final .sub{color:var(--graphite);font-size:16px;margin-bottom:30px}
+.final .duo{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:860px;margin:0 auto 24px;border:1px solid var(--rule);text-align:left}
+.final .duo-cell{padding:20px 22px}
+.final .duo-cell:first-child{border-right:1px solid var(--rule)}
+.final .fk{font-size:12px;letter-spacing:.1em;color:var(--seal);margin-bottom:8px}
+.final .fp{font-size:14.5px;color:var(--graphite)}
+.final .note{font-size:13px;color:var(--graphite);margin-bottom:26px}
+@media (max-width:768px){.final .duo{grid-template-columns:1fr}.final .duo-cell:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+/* ===== 页脚 ===== */
+footer{border-top:2px solid var(--ink);padding:40px 0 0}
+.ft-in{max-width:var(--maxw);margin:0 auto;padding:0 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.ft-brand p{font-size:13.5px;color:var(--graphite);margin-top:12px;max-width:300px}
+.ft-col h4{font-size:12px;letter-spacing:.1em;color:var(--graphite);margin-bottom:12px}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:8px}
+.ft-col a{color:var(--ink);text-decoration:none;font-size:14px}
+.ft-col a:hover{text-decoration:underline}
+.ft-bottom{max-width:var(--maxw);margin:30px auto 0;padding:16px 32px 24px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--graphite)}
+.ft-bottom a{color:inherit;text-decoration:none}
+@media (max-width:960px){.ft-in{grid-template-columns:1fr 1fr;gap:30px}}
+@media (max-width:640px){.ft-in{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a href="/" class="hd-logo">SiliMind</a>
+    <ul class="hd-links">
+      <li><a href="/products">产品</a></li>
+      <li><a href="/solutions">平台</a></li>
+      <li><a href="/#metrics">性能</a></li>
+      <li><a href="/#pricing">价格</a></li>
+      <li><a href="/contact">联系我们</a></li>
+      <li><a href="/blog/">博客</a></li>
+    </ul>
+    <a href="https://agent.silimind.net/register" class="hd-cta">申请个人试用</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="field">SILIMIND · 思理智能</p>
+      <h1>把销售部和市场部<br>装进同一个数字平台</h1>
+      <p class="slogan">销售有助手，市场有团队，老板决策看得清。</p>
+      <div class="btn-row">
+        <a href="https://agent.silimind.net/register" class="btn-ink">申请个人试用</a>
+        <a href="#pricing" class="btn-line">企业方案</a>
+      </div>
+    </div>
+    <div class="reg" aria-hidden="true">
+      <div class="holes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="reg-head">
+        <span>单据类型<b>用工登记表</b></span>
+        <span>编号<b>RUL-36</b></span>
+        <span>签发<b>SiliMind</b></span>
+      </div>
+      <div class="reg-fields">
+        <span class="field">部门：<b>销售部 ＋ 市场部</b></span>
+        <span class="field">名额：<b>36 名（在册）</b></span>
+      </div>
+      <div class="reg-grid">
+        <div class="cell on-duty"><i></i><span class="cnum">01</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">02</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">03</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">04</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">05</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">06</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">07</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">08</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">09</span></div>
+        <div class="cell on-duty"><i></i><span class="cnum">10</span></div>
+        <div class="cell"><i></i><span class="cnum">11</span></div>
+        <div class="cell"><i></i><span class="cnum">12</span></div>
+        <div class="cell"><i></i><span class="cnum">13</span></div>
+        <div class="cell"><i></i><span class="cnum">14</span></div>
+        <div class="cell"><i></i><span class="cnum">15</span></div>
+        <div class="cell"><i></i><span class="cnum">16</span></div>
+        <div class="cell"><i></i><span class="cnum">17</span></div>
+        <div class="cell"><i></i><span class="cnum">18</span></div>
+        <div class="cell"><i></i><span class="cnum">19</span></div>
+        <div class="cell"><i></i><span class="cnum">20</span></div>
+        <div class="cell"><i></i><span class="cnum">21</span></div>
+        <div class="cell"><i></i><span class="cnum">22</span></div>
+        <div class="cell"><i></i><span class="cnum">23</span></div>
+        <div class="cell"><i></i><span class="cnum">24</span></div>
+        <div class="cell"><i></i><span class="cnum">25</span></div>
+        <div class="cell"><i></i><span class="cnum">26</span></div>
+        <div class="cell"><i></i><span class="cnum">27</span></div>
+        <div class="cell"><i></i><span class="cnum">28</span></div>
+        <div class="cell"><i></i><span class="cnum">29</span></div>
+        <div class="cell"><i></i><span class="cnum">30</span></div>
+        <div class="cell"><i></i><span class="cnum">31</span></div>
+        <div class="cell"><i></i><span class="cnum">32</span></div>
+        <div class="cell"><i></i><span class="cnum">33</span></div>
+        <div class="cell"><i></i><span class="cnum">34</span></div>
+        <div class="cell"><i></i><span class="cnum">35</span></div>
+        <div class="cell"><i></i><span class="cnum">36</span></div>
+      </div>
+      <div class="seg-cap"><span>获客 ×10</span><span>成交 ×14</span><span>复购 ×12</span></div>
+      <div class="reg-seal"><span class="cn">思理智能</span><span class="en">SILI MIND</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tickets">
+  <div class="tk-in">
+    <span class="tk-tag">限时体验</span>
+    <span class="tk-tx">申请个人试用，<b>审核通过即赠 1,000 万 token 免费额度</b></span>
+    <a href="/campaign.html" class="tk-link">查看活动 →</a>
+  </div>
+</div>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">适用对象</p>
+    <p style="font-size:16px">为外贸 / 跨境与 B2B 销售场景而生，一个人起步也能用</p>
+    <div class="tags" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <span style="border:1px solid var(--ink);padding:5px 16px;font-size:13.5px">外贸与跨境贸易</span>
+      <span style="border:1px solid var(--ink);padding:5px 16px;font-size:13.5px">工业制造</span>
+      <span style="border:1px solid var(--ink);padding:5px 16px;font-size:13.5px">SaaS 与企业服务</span>
+      <span style="border:1px solid var(--ink);padding:5px 16px;font-size:13.5px">医疗器械</span>
+      <span style="border:1px solid var(--ink);padding:5px 16px;font-size:13.5px">建材化工</span>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">产品能力</p>
+    <h2 style="margin-bottom:8px">三个模块，一个平台</h2>
+    <p style="color:var(--graphite);margin-bottom:26px">不再在营销工具和 CRM 之间反复切换，数据真正打通。</p>
+    <div class="mods">
+      <div class="mod">
+        <div class="mod-l"><p class="field">模块一 · 营销获客</p><h3>让内容获客有据可依、有量可产、有效可查</h3></div>
+        <div class="mod-r">
+          <p>AI 智能选题 → 内容创作 → 多平台分发 → 效果归因。从「不知道写什么」到「哪篇内容带来了成交」，全链路可追溯。</p>
+          <ul class="mod-feat">
+            <li><b>AI 选题中心</b> — 基于搜索量和竞争度智能推荐选题</li>
+            <li><b>内容工作台</b> — AI 辅助写作，1 天产出 5-10 篇 SEO 内容</li>
+            <li><b>效果归因</b> — 内容→线索→成交 ROI 全链路可视化</li>
+            <li><b>落地页与留资</b> — 内容引流自动建档，来源可查</li>
+          </ul>
+          <a href="/products/marketing" class="mod-link">了解营销获客 →</a>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="mod-l"><p class="field">模块二 · 销售管理</p><h3>客户信息一条时间线看全，交接零丢失</h3></div>
+        <div class="mod-r">
+          <p>统一线索池、商机看板、客户 360° 画像、拜访纪要自动生成、合同智能管理。所有渠道消息汇聚一处，销售换人信息不丢。</p>
+          <ul class="mod-feat">
+            <li><b>统一线索池</b> — 多渠道汇聚，AI 评分＋兜底认领</li>
+            <li><b>客户 360°</b> — WhatsApp/Email/拜访/报价，一条时间线</li>
+            <li><b>AI 拜访纪要</b> — 上传录音，1 分钟生成结构化纪要</li>
+          </ul>
+          <a href="/products/sales" class="mod-link">了解销售管理 →</a>
+        </div>
+      </div>
+      <div class="mod">
+        <div class="mod-l"><p class="field">模块三 · AI 智能决策</p><h3>让数据主动找你</h3></div>
+        <div class="mod-r">
+          <p>8 类 AI 建议信号每天推送到销售首页——沉默客户唤醒、停滞商机推进、高价值商机预警。ChatBI 自然语言查询，管理驾驶舱实时指标。</p>
+          <ul class="mod-feat">
+            <li><b>AI 建议中心</b> — 8 类信号，主动告诉你该跟进谁</li>
+            <li><b>ChatBI 智能问答</b> — 用自然语言查数据，自动生成图表</li>
+            <li><b>管理驾驶舱</b> — 实时销售漏斗、营销投入与 ROI、AI 预警</li>
+          </ul>
+          <a href="/products/ai" class="mod-link">了解 AI 智能决策 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">工作原理</p>
+    <h2 style="margin-bottom:26px">三步启动，全链路运转</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="zh">一</span>
+        <span class="field">STEP 1 · 数据进去</span>
+        <h3>📥 导入存量，接通渠道</h3>
+        <p>原系统数据（OKKI、Salesforce、HubSpot、Zoho 等导出表）Excel/CSV 一键导入，自动字段映射与去重；WhatsApp、Email 等渠道消息自动汇聚到客户时间线——SiliMind 本身就是你的 CRM，不需要再『接入某个 CRM』。</p>
+      </div>
+      <div class="step">
+        <span class="zh">二</span>
+        <span class="field">STEP 2 · 资产沉淀</span>
+        <h3>🤖 AI 自动运转</h3>
+        <p>AI 智能选题、辅助写内容、分析商机、跟进线索、生成拜访纪要，后台自动工作。</p>
+      </div>
+      <div class="step">
+        <span class="zh">三</span>
+        <span class="field">STEP 3 · 价值出来</span>
+        <h3>📊 数据驱动增长</h3>
+        <p>归因看板知道哪篇内容带来了成交，ChatBI 随时查数据，AI 主动推送增长建议。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">数据说话</p>
+    <h2 style="margin-bottom:26px">用数据衡量 AI 的价值</h2>
+    <div class="ledger">
+      <div class="led"><span class="num seal-red">819</span><span class="led-label">家公司</span><span class="led-note">从 198 封邮件挖出（内部实测，2026-10）</span></div>
+      <div class="led"><span class="num">92%</span><span class="led-label">联系人来源可溯</span><span class="led-note">552 个联系人标注了来源邮件（内部实测）</span></div>
+      <div class="led"><span class="num">10</span><span class="led-label">渠道统一时间线</span><span class="led-note">WhatsApp、Email、微信等</span></div>
+      <div class="led"><span class="num">16</span><span class="led-label">种 AI 创作技能</span><span class="led-note">内容工作台</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">角色体验</p>
+    <h2 style="margin-bottom:8px">不同角色，不同体验</h2>
+    <p style="color:var(--graphite);margin-bottom:26px">三类角色，各配一位 AI 员工：销售有助理，市场有团队，老板看得清</p>
+    <div class="profiles">
+      <div class="profile">
+        <span class="field">市场运营 · AI 市场运营团队</span>
+        <h3>从「不知道写什么」到「清楚哪篇内容带来了成交」</h3>
+        <p class="rdesc">AI 根据搜索量推荐选题，辅助生成 SEO 优化内容，审核通过后按计划发布。</p>
+        <p class="story">小林是外贸公司的市场运营，早上 AI 推荐 10 个选题，选了搜索量最高的那个。AI 30 秒生成 2500 字英文初稿，审核通过后进入统一分发流程。下午看归因看板，上周那篇 LED 选型指南带来了 3 个成交订单、$45,000。</p>
+      </div>
+      <div class="profile">
+        <span class="field">销售 / FAE · AI 销售助理</span>
+        <h3>从「信息散落各处」到「一个页面掌控所有」</h3>
+        <p class="rdesc">WhatsApp、Email、拜访纪要、报价记录，全部汇聚在客户 360° 视图里。AI 写邮件、写纪要、提醒该跟哪个客户，你只做判断。</p>
+        <p class="story">张三早上打开 SiliMind，AI 建议：「ABC 机械刘总昨晚询价 50 台，建议 2h 内回复」。点采纳，自动创建跟进任务。拜访结束后上传录音，1 分钟生成结构化纪要，下一步行动自动创建。</p>
+      </div>
+      <div class="profile">
+        <span class="field">管理者 · AI 经营参谋</span>
+        <h3>从「决策靠感觉」到「数据主动找你」</h3>
+        <p class="rdesc">管理驾驶舱实时展示销售漏斗、团队表现与异常预警，ChatBI 用自然语言直接问数，不用等月报。</p>
+        <p class="story">王总打开驾驶舱：线索 +15%，但转化率从 52% 降到 49%。问 AI：「对比各渠道的成交金额分布」。发现 LinkedIn 平均 $5,000，WhatsApp 平均 $35,000。决定调整内容策略。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">安全合规</p>
+    <h2 style="margin-bottom:26px">数据安全，企业放心</h2>
+    <div class="sec-list">
+      <div class="sec-item"><h3>私有化部署</h3><p>支持私有化部署，数据完全掌控在企业内部</p></div>
+      <div class="sec-item"><h3>加密与隔离</h3><p>传输 HTTPS+JWT 鉴权，API 密钥等敏感凭证 KMS/Vault 加密存储并支持轮换，生产库行级租户隔离（RLS），操作全量审计。</p></div>
+      <div class="sec-item"><h3>权限管控</h3><p>按角色精细权限，敏感数据可设可见范围</p></div>
+      <div class="sec-item"><h3>开放与安全</h3><p>对外提供 API Key + Webhook 验签的标准接口，方便接入你的官网、邮件与业务系统；数据按租户行级隔离（RLS），全操作留审计日志，开放而不失控。</p></div>
+      <div class="sec-item"><h3>审批闸门</h3><p>发布、签合同、删客户/商机、导出数据可设为『先审批后执行』，多人会签，管理员同受控。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">常见问题</p>
+    <h2 style="margin-bottom:26px">你可能想知道的</h2>
+    <div class="faq-list">
+      <details class="frow" open><summary><span class="q">问 01</span><span class="qt">SiliMind 和传统 CRM 有什么区别？</span><span class="tg">＋</span></summary><div class="fa"><p>传统 CRM（如 HubSpot、Zoho）只管销售阶段的数据，和营销工具是分开的。SiliMind 是 AI 原生的一体化平台——内容获客产生的线索自动进入 CRM，从「哪篇文章」到「哪个客户」到「哪笔成交」全链路可追溯。</p></div></details>
+      <details class="frow"><summary><span class="q">问 02</span><span class="qt">SiliMind 的 AI 会替代销售人员吗？</span><span class="tg">＋</span></summary><div class="fa"><p>不会。SiliMind 的 AI 是「半自动」模式——AI 帮你分析数据、生成纪要、推荐下一步行动，但所有对外沟通都由销售人员确认后才发送。AI 是助手，不是替代。</p></div></details>
+      <details class="frow"><summary><span class="q">问 03</span><span class="qt">支持哪些渠道的消息统一管理？</span><span class="tg">＋</span></summary><div class="fa"><p>自动采集已支持 6 渠道：WhatsApp、Email、Telegram、Instagram、Messenger、LinkedIn；客户时间线共支持 10 种互动渠道记录（含电话、备忘录、个人微信、企业微信——微信类消息为手动记录）。所有渠道消息汇聚在客户 360° 画像的时间线上，不再需要切换多个 App。</p></div></details>
+      <details class="frow"><summary><span class="q">问 04</span><span class="qt">支持私有化部署吗？</span><span class="tg">＋</span></summary><div class="fa"><p>支持。SiliMind 支持在线开通与私有化部署（PostgreSQL + Redis）两种方式，多租户严格隔离，每家公司只看到自己的数据。个人试用在线开通，企业方案可按需私有化部署。</p></div></details>
+      <details class="frow"><summary><span class="q">问 05</span><span class="qt">个人试用和企业方案有什么区别？</span><span class="tg">＋</span></summary><div class="fa"><p>个人试用面向一个人先用起来，赠送 1,000 万 token 免费额度，按实际 token 用量计费，含客户 360° 视图、AI 写邮件与拜访纪要、消息聚合等能力。企业方案面向团队与组织，含完整角色权限矩阵、管理驾驶舱与经营预警、行级隔离与审计、审计日志全覆盖，可按需私有化部署，按团队规模与部署方式定制，联系销售获取企业方案。</p></div></details>
+      <details class="frow"><summary><span class="q">问 06</span><span class="qt">注册后多久能用？</span><span class="tg">＋</span></summary><div class="fa"><p>提交申请后通常 1 个工作日内完成审核，账号与初始密码发送到您的邮箱，审核通过即开通。持有邀请码的用户可走凭邀请码注册通道直接创建账户。</p></div></details>
+      <details class="frow"><summary><span class="q">问 07</span><span class="qt">AI 主动获客功能合规吗？</span><span class="tg">＋</span></summary><div class="fa"><p>合规。我们只使用公开数据（LinkedIn 公开资料、Google、公开网站），每个搜索结果标注数据来源，发送开发信带退订链接，有频率限制，目标在欧盟时自动提示 GDPR 合规检查。</p></div></details>
+      <details class="frow"><summary><span class="q">问 08</span><span class="qt">适合什么规模的企业？</span><span class="tg">＋</span></summary><div class="fa"><p>SiliMind 主要服务于 5-200 人规模的 B2B 企业，包括外贸/跨境贸易团队、内贸大客户销售团队、以及需要内容获客+销售管理的 SaaS 企业。SaaS 多租户与私有化部署均可支持，灵活适配不同规模。</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap">
+    <p class="field">价格</p>
+    <h2 style="margin-bottom:26px">个人免费额度，企业按需评估</h2>
+    <div class="quote">
+      <div class="quote-card">
+        <p class="field">个人版</p>
+        <h3>免费额度 1,000 万 token</h3>
+        <p>统一线索池、AI 内容创作、访问纪要自动生成——个人额度内完整可用。</p>
+        <a href="https://agent.silimind.net/register" class="btn-ink">立即试用 →</a>
+      </div>
+      <div class="quote-card">
+        <p class="field">企业版</p>
+        <h3>联系销售</h3>
+        <p>按团队规模与部署方式评估：角色权限、经营看板、审计全覆盖、私有化部署。</p>
+        <a href="/contact" class="btn-line">联系销售</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>准备好让 AI 为你的团队工作了吗？</h2>
+    <p class="sub">提交申请，30 分钟了解 SiliMind 如何打通你的营销销售全链路</p>
+    <div class="duo">
+      <div class="duo-cell"><p class="fk">销售 / FAE 线 · AI 销售助理</p><p class="fp">客户 360° 画像、AI 写邮件与拜访纪要、商机跟进提醒——把散落各处的客户信息收进一个页面，你只做判断。</p></div>
+      <div class="duo-cell"><p class="fk">市场运营线 · AI 市场运营团队</p><p class="fp">AI 推荐选题、辅助生成 SEO 内容、审核通过后按计划发布；效果归因看清哪篇内容带来成交。</p></div>
+    </div>
+    <p class="note">注册时可选择你的主线；个人试用赠 1,000 万 token 免费额度，按用量计费。</p>
+    <div class="btn-row" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="https://agent.silimind.net/register" class="btn-ink">申请个人试用</a>
+      <a href="#contact" class="btn-line">联系销售 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-in">
+    <div class="ft-brand">
+      <a href="/" class="hd-logo" style="font-size:22px">SiliMind</a>
+      <p>SiliMind — 从内容获客到成交转化的 AI 平台。思理智能让工作变得更简单。</p>
+    </div>
+    <div class="ft-col"><h4>产品</h4><ul>
+      <li><a href="/products/marketing">营销获客</a></li>
+      <li><a href="/products/sales">销售管理</a></li>
+      <li><a href="/products/ai">AI 智能决策</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>资源</h4><ul>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="#">帮助中心</a></li>
+      <li><a href="/developers">开发者</a></li>
+      <li><a href="#">更新日志</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>公司</h4><ul>
+      <li><a href="/about">关于我们</a></li>
+      <li><a href="/solutions">解决方案</a></li>
+      <li><a href="/cases">客户案例</a></li>
+      <li><a href="/contact">联系我们</a></li>
+    </ul></div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2026 SiliMind. All rights reserved. · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026058447号-1</a></span>
+    <span><a href="#">隐私政策</a> · <a href="#">服务条款</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
