@@ -458,7 +458,31 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
-        <url>
+          <url>
+    <loc>https://www.silimind.net/blog/three-documents-one-truth</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/three-documents-one-truth</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/three-documents-one-truth</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/three-documents-one-truth</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+<url>
     <loc>https://www.silimind.net/blog/unwritten-rules-guarding</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>

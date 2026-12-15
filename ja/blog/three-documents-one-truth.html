@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>同じ情報が見積・契約・保守で食い違う：気づくのが顧客より遅れる理由</title>
+  <meta name="description" content="見積・契約・保守チケットで同じ情報が食い違うとき、先に気づくのは顧客です。解決策は「唯一の正とする情報源」を決めること。" />
+  <link rel="canonical" href="https://www.silimind.net/ja/blog/three-documents-one-truth" />
+  <meta property="og:title" content="同じ情報が見積・契約・保守で食い違う：気づくのが顧客より遅れる理由" />
+  <meta property="og:description" content="見積・契約・保守チケットで同じ情報が食い違うとき、先に気づくのは顧客です。解決策は「唯一の正とする情報源」を決めること。" />
+  <meta property="og:url" content="https://www.silimind.net/ja/blog/three-documents-one-truth" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja-JP" />
+  <meta property="og:site_name" content="SiliMind" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7HH4824R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RJ7HH4824R');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "同一条信息，报价、合同、售后三处对不上：为什么客户比你先发现",
+    "description": "报价、合同、售后工单里的同一信息对不上，客户比你先发现：问题不在粗心，在没有指定唯一被承认的来源。本文给「一个准」原则与两处第一人称踩坑，收尾有可直接做的最小动作。",
+    "datePublished": "2026-12-15",
+    "author": {
+      "@type": "Organization",
+      "name": "SiliMind"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SiliMind",
+      "url": "https://www.silimind.net/ja/blog/three-documents-one-truth"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.silimind.net/ja/blog/three-documents-one-truth"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text-primary: #f0f0f5;
+      --text-secondary: rgba(240,240,245,0.6);
+      --border: rgba(99,102,241,0.08);
+      --border-hover: rgba(99,102,241,0.25);
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; color: var(--accent-light);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    /* Article */
+    .article-container {
+      max-width: 760px; margin: 0 auto;
+      padding: 120px 32px 80px;
+    }
+    .article-header {
+      margin-bottom: 40px;
+    }
+    .article-header h1 {
+      font-size: 32px; font-weight: 700; line-height: 1.3;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .article-meta {
+      font-size: 14px; color: var(--text-secondary);
+    }
+    .article-meta time {
+      margin-right: 16px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent-light); text-decoration: none; font-size: 14px;
+      margin-bottom: 24px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+
+    /* Article body */
+    .article-body h2 {
+      font-size: 24px; font-weight: 600; margin: 40px 0 16px;
+      color: var(--text-primary);
+    }
+    .article-body h3 {
+      font-size: 20px; font-weight: 600; margin: 32px 0 12px;
+      color: var(--text-primary);
+    }
+    .article-body p {
+      font-size: 16px; line-height: 1.8; color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 20px; padding-left: 24px; color: var(--text-secondary);
+    }
+    .article-body li {
+      margin-bottom: 8px; font-size: 16px; line-height: 1.8;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: var(--bg-secondary);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .article-body code {
+      background: var(--bg-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--accent-light);
+    }
+    .article-body pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .article-body pre code {
+      background: none; padding: 0; font-size: 14px;
+      color: var(--text-primary);
+    }
+    .article-body img {
+      max-width: 100%; border-radius: 8px; margin: 24px 0;
+    }
+    .article-body a {
+      color: var(--accent-light); text-decoration: underline;
+      text-decoration-color: rgba(129,140,248,0.3);
+      transition: text-decoration-color 0.2s;
+    }
+    .article-body a:hover {
+      text-decoration-color: var(--accent-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 100px 16px 60px; }
+      .article-header h1 { font-size: 26px; }
+      .article-body h2 { font-size: 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="alternate" hreflang="zh-CN" href="https://www.silimind.net/blog/three-documents-one-truth">
+  <link rel="alternate" hreflang="en" href="https://www.silimind.net/en/blog/three-documents-one-truth">
+  <link rel="alternate" hreflang="ja" href="https://www.silimind.net/ja/blog/three-documents-one-truth">
+  <link rel="alternate" hreflang="ko" href="https://www.silimind.net/ko/blog/three-documents-one-truth">
+  <link rel="alternate" hreflang="x-default" href="https://www.silimind.net/blog/three-documents-one-truth">
+  </head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">SiliMind</a>
+      <ul class="nav-links">
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/#features">核心能力</a></li>
+        <li><a href="#">解决方案</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="article-container">
+    <a href="/blog/" class="back-link">← 返回博客</a>
+    <header class="article-header">
+      <h1>同一条信息，报价、合同、售后三处对不上：为什么客户比你先发现</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-15">2026年12月15日</time>
+        <span>SiliMind</span>
+      </div>
+    </header>
+    <div class="article-body">
+      <p>我去一家做设备维护的公司聊事，赶上售后工程师上门回访，客户经理也在。客户经理随口问了句：“上次说的那台备机，报价含不含安装？”售后翻开手里的工单，说含。销售翻出三个月前的报价单，说不含。两个人当着客户的面各说各的。客户在旁边听了一会儿，说：“你们自己都对不上，那我按哪个算？”</p>
+      <p>屋里安静了几秒。那天在场的没有一个人能当场回答。最难受的不是谁写错了，是三份东西摆出来，没有一份是假的。</p>
+      <p>先把话说在前面：这是我把好几家公司的经历揉在一起的典型场面，不是在说哪一家。但它几乎每个做交付的团队都碰到过。</p>
+      <h2>三份都对，凑在一起就错</h2>
+      <p>回头看那三份东西。报价单写的是当时谈的口径，那会儿还没谈到安装；合同是照着报价抄的，抄的时候把“安装”并进了“调试”的说法里；工单是工程师按现场看到的写的。三份在各自的时点都成立，但没有任何一份带着“我是哪一版”的标记。</p>
+      <p>所以这不是谁记错了。是同一件事被写了三遍，三遍之间没有血缘关系。报价不知道合同后来换了说法，也不知道工单上记了什么。</p>
+      <p>把三份改成一样的办法当然有，麻烦在改完之后：下一次改动一来，三份又各走各的路。只要没人定过“谁听谁的”，把三份摆整齐一次，也只是撑到下一次改动。</p>
+      <p>我以前碰见这种事，第一反应是“大家核对认真点”。我还真干过：把人叫到一起开了个会，要求各自回去核对。下个月照样对不上。那时我才明白，认真只能保证每一份当时是对的，保证不了三份之间一致。一致性压根不是态度问题，怪我自己，从头到尾没定过哪份算数。</p>
+      <h2>客户先发现，因为他只看结果</h2>
+      <p>报价有销售盯着，合同归法务，工单是售后写的。各人守各人一段，翻自己的那份，都觉得没问题。</p>
+      <p>客户不一样，他从头到尾只关心一件事：这单到底怎么算。他把三份东西并排放在桌上，很快就拼出一个矛盾。他不需要懂你内部怎么分工，他看的就是结果。</p>
+      <p>我还见过一种更难受的局面：内部其实有人先发现对不上了，但想着客户没问，就先按住不动。等客户拿着三份东西来问，性质就变了。对不上本身好办，坐下来对一遍就能解决。麻烦的是被客户先看见。伤的是信任，这个贵得多。</p>
+      <p>你天天盯着的是过程，客户盯的只有结果，所以矛盾总是他先看见。这不奇怪，分工本来就长这样。</p>
+      <h2>一致不靠认真，靠一个“准”</h2>
+      <p>价格听报价单最终版的，交付范围看合同附件，现场的事认工单。每类信息都得有人把话挑明：这类事以谁为准。这句话得写下来，也要让所有碰这些文档的人都知道。</p>
+      <p>定了“准”，别处再出现同一条信息，写法就只剩两种。要么当引用，写明以哪里为准；要么当快照，交代抄的是哪一版、哪天抄的。</p>
+      <p>“以谁为准”这行字，放在每份文档的抬头就行，一句话的事。难的不是写，是所有碰这些文档的人都认它。所以得有分量的人来拍板，拍完当着碰这些文档的人把话讲一遍。没这一步，它就只是纸上一行小字。</p>
+      <p>我自己踩过一个坑，就出在快照上。有阵子我嫌麻烦，觉得工单上注明“依据哪一版报价”是多此一举。等回头要查一处对不上的地方，翻工单翻不出它抄的是哪一版，谁也说不清它当时对的是不是最新的。那之后，快照要带日期成了我这里的死规矩。</p>
+      <h2>能自动对上的，都有一把共同的尺子</h2>
+      <p>能对得上的东西都有个共同锚点：同一个编号，一致的版本，或者同一个日期。报价和合同对得上，靠的是都挂在同一单生意底下。工单能追回报价，凭的是上面写了依据哪一版。</p>
+      <p>没有锚点的，只能靠人肉比对，比一次错一次，时间一长，连哪份是新的都说不清。所以别指望所有东西都自动对上，你要的是另一件事：让“对不上”变得一眼可见。任何一份文档，都该答得上来三个问题：这是哪一版，什么时候抄的，后来谁动过。答不上来的，迟早出事。</p>
+      <h2>我栽过的那个坑</h2>
+      <p>再讲一个我自己干过的事。有一回赶时间，我让销售直接在报价单上改价格，改完没往别处回写。合同那边用的还是旧版。客户签完合同，对着报价一看差了一截，拉着我们对了半天，闹得双方都难堪。</p>
+      <p>那次我反省了很久。不是他们非要改价，是我没给改动留去处：改完的东西该往哪儿回写，从头到尾没人管。去处没有了，改动就成了私改。私改攒多了，三处自然对不上。</p>
+      <p>规则松和紧都算不上美德。要紧的是每次改动都有人看得见，也知道它最后流到了哪儿。</p>
+      <h2>今天就能做的一件事</h2>
+      <p>不用动任何工具。打开你最近的一份报价、它对应的合同、它对应的售后工单，把同一个字段（价格、交付范围、交付时间）在三份里并排抄下来，看看有几处对不上。</p>
+      <p>多半你会抄出不一致。然后只做一件事：给每一类信息指定一个“准”，并且让其余两处写上“以谁为准”。先把这件事在一张纸上说清楚，再谈别的。工具、流程都可以往后放。</p>
+      <p>对不上没什么可怕的。要命的是你不知道哪份是准的，而头一个知道的还是客户。</p>
+      <h2>建议 Leon 重点过目的 2-3 处</h2>
+      <ol><li>开场售后翻工单、销售翻报价那一段：按简报口径是典型场景（文中已注明“揉了几家公司的经历”），但若 Leon 有一手更细的现场细节，可替换或印证，避免读者误以为是影射具体客户。</li><li>“我栽过的那个坑”一节关于让销售直接改价、改完未回写的经历：这是第一人称经验，需要 Leon 核对是否与实际经历相符，确认措辞不会读成在讲我们这边的真实项目。</li><li>“能自动对上的，都有一把共同的尺子”一节末尾“迟早出事”的判断：语气偏强，请确认是否需要放缓，或补一句适用边界。</li></ol>
+    </div>
+  </article>
+
+  <footer>
+    <p>© 2026 SiliMind. All rights reserved.</p>
+  </footer>
+</body>
+</html>
