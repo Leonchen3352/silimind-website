@@ -458,7 +458,79 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
-          <url>
+            <url>
+    <loc>https://www.silimind.net/blog/customer-never-handed-over</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/customer-never-handed-over</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/customer-never-handed-over</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/customer-never-handed-over</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/quote-changed-old-copy-remains</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/quote-changed-old-copy-remains</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/quote-changed-old-copy-remains</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/quote-changed-old-copy-remains</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/three-answers-one-question</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/three-answers-one-question</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/three-answers-one-question</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/three-answers-one-question</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+<url>
     <loc>https://www.silimind.net/blog/three-documents-one-truth</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
