@@ -458,7 +458,55 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
-            <url>
+              <url>
+    <loc>https://www.silimind.net/blog/trade-show-cards-follow-up</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/trade-show-cards-follow-up</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/trade-show-cards-follow-up</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/trade-show-cards-follow-up</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/blog/forecast-inflated-by-almost</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/en/blog/forecast-inflated-by-almost</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ja/blog/forecast-inflated-by-almost</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+  <url>
+    <loc>https://www.silimind.net/ko/blog/forecast-inflated-by-almost</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+<url>
     <loc>https://www.silimind.net/blog/customer-never-handed-over</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
