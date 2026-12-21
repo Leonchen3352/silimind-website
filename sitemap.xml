@@ -482,6 +482,30 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
 </url>
+              <url>
+    <loc>https://www.silimind.net/blog/client-report-stalls</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+              <url>
+    <loc>https://www.silimind.net/en/blog/client-report-stalls</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+              <url>
+    <loc>https://www.silimind.net/ja/blog/client-report-stalls</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
+              <url>
+    <loc>https://www.silimind.net/ko/blog/client-report-stalls</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+</url>
   <url>
     <loc>https://www.silimind.net/blog/forecast-inflated-by-almost</loc>
     <lastmod>2026-12-19</lastmod>
